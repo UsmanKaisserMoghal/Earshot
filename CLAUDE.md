@@ -1,4 +1,4 @@
-# CLAUDE.md -- Hisaab
+# CLAUDE.md -- Earshot
 
 Project rules. These override the global config where they conflict.
 
@@ -11,6 +11,19 @@ from bank notifications and SMS. Read [`docs/00-vision.md`](docs/00-vision.md) a
 It is a re-scope of `Wallet Sync` (a sibling repo, not a dependency). That project holds real
 financial data and a real API token. **Nothing real is copied here.**
 [`docs/09-inheritance.md`](docs/09-inheritance.md) lists what transfers.
+
+## Licence
+
+**Proprietary, all rights reserved.** Nobody may use this. The intent is to open the source later
+under a non-commercial licence with commercial use sold separately -- see `LICENSING.md`. Two
+consequences that bind work starting today:
+
+- **No outside contribution is merged without a CLA.** Dual licensing needs single-party
+  copyright, and that cannot be retrofitted.
+- **Record every dependency's licence in `THIRD-PARTY.md` as it is added.** Avoid GPL and AGPL
+  entirely; read SQLCipher's and any model's terms before shipping.
+- **Git history is forever.** Nothing real -- statements, exports, account maps, tokens -- ever
+  enters a commit, because deleting it later does not remove it.
 
 ## Read first
 

@@ -2,9 +2,7 @@
 
 **A personal finance app that fills itself in.**
 
-**The name is unresolved.** `Hisaab` was the working name and it is out: nine finance apps on
-Google Play already use it or `Hisab`. The repo folder keeps the name until a replacement is
-chosen. Shortlist and reasoning: [`06-naming.md`](06-naming.md).
+**Earshot.** Chosen 2026-09-02. Not yet trademark-cleared -- see [`06-naming.md`](06-naming.md).
 
 ## The one-sentence version
 
@@ -101,13 +99,18 @@ Every arrow is reversible and every step keeps its evidence.
 6. **Make the machine cheaper over time.** What is learned should become a readable rule.
 7. **Measure, do not adjectivise.** "Optimised" is not a criterion; 0.5% battery per day is.
 
-## Naming
+## The name
 
-See [`06-naming.md`](06-naming.md). The short version: `Hisaab` is taken nine times over, and the
-whole regional financial vocabulary is exhausted -- every word for account, ledger, clerk or
-balance in Urdu, Hindi and Arabic is already an expense app. The shortlist therefore comes from
-what the app *does*: **Inkling**, **Reckoner**, **Sift**, **Margin**, **Overheard**, **Tacit**,
-**Nota**.
+**Earshot.** Your money, within earshot.
 
-Decide before the first public commit, because it reaches into the package id -- the one thing
-that cannot be changed after publishing.
+It names the mechanism, which nothing else in this category does: the app hears what your bank
+already tells you. And it does so from the user's side -- *overheard* is something done to you,
+*earshot* is a range you are inside. For an app that reads your notifications, that difference is
+the whole difference.
+
+It is also in the right semantic field. Storage words (ledger, khata, tally, vault) describe a
+container, and a container does not learn. Perception words describe an agent. That is how the
+intelligence gets signalled, without a buzzword and without an `AI` suffix that would misrepresent
+a product whose first principle is that no model decides a fact.
+
+Full reasoning, the rejected candidates, and the trademark caveat: [`06-naming.md`](06-naming.md).

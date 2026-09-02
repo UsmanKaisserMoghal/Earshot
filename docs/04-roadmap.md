@@ -16,7 +16,9 @@ The only stage with no Kotlin, and the one most likely to be skipped and regrett
       than argued. See [`05-design-research.md`](05-design-research.md).
 - [ ] **Pick a direction**, then rebuild the canvas in it: tokens, component sheet, the five
       destinations, the three critical screens, the capture flow, the trust map.
-- [ ] Decide the name. It reaches into the package id and is expensive later.
+- [x] **Decide the name. Earshot**, 2026-09-02.
+- [ ] **Decide the package id and register the matching domain.** It cannot be changed after
+      publishing.
 - [ ] Decide the remaining open questions in `02-scope.md`: cash, default taxonomy, and what
       "account" means for a phone-number wallet. (Budgets are settled: both models, per budget.)
 - [ ] **Trademark clearance on the chosen name.** App-store and web search is not clearance;

@@ -1,14 +1,12 @@
-# Hisaab *(working name -- being replaced)*
+# Earshot
 
 **A personal finance app for Android that fills itself in.**
+
+*Your money, within earshot.*
 
 It reads the bank alerts already arriving on your phone -- push notifications and SMS -- works out
 what happened, and asks you only about the parts it cannot settle on its own. No bank login, no
 aggregator, no server. Everything lives encrypted on the device.
-
-**The name is being replaced.** `Hisaab` collides with nine finance apps on Google Play, and the
-whole regional ledger vocabulary is equally crowded. Shortlist, reasoning and the trademark
-caveat: [`docs/06-naming.md`](docs/06-naming.md).
 
 ## Status
 
@@ -35,6 +33,23 @@ equivalent and will not get one: the sole 2026 exception is EU-only notification
 wearable accessories, whose terms forbid using the data for profiling or model training. The
 capture mechanism cannot exist on iOS. See [`docs/adr/0001-android-only.md`](docs/adr/0001-android-only.md).
 
+## Licence
+
+**Proprietary. All rights reserved.** Copyright (c) 2026 Usman Kaisser Moghal.
+
+No permission is granted to use, copy, modify or distribute this software. See
+[`LICENSE`](LICENSE).
+
+The intent is to open the source later under a **non-commercial** licence -- free for personal
+use and for people who want to develop on it, with commercial use requiring a separate paid
+licence. That model, what it requires, and why "source-available non-commercial" is not the same
+thing as open source: [`LICENSING.md`](LICENSING.md).
+
+## Getting started
+
+There is no build yet. [`SETUP.md`](SETUP.md) covers the toolchain, the device preparation and
+the first milestone.
+
 ## Documentation
 
 | Document | Answers |
@@ -45,10 +60,10 @@ capture mechanism cannot exist on iOS. See [`docs/adr/0001-android-only.md`](doc
 | [`docs/03-design-system.md`](docs/03-design-system.md) | UI/UX, and the visual language of certainty |
 | [`docs/04-roadmap.md`](docs/04-roadmap.md) | Order of work and the standing gates |
 | [`docs/05-design-research.md`](docs/05-design-research.md) | What good looks like in 2026, and what to reuse rather than build |
-| [`docs/06-naming.md`](docs/06-naming.md) | Why Hisaab is out, and what replaces it |
+| [`docs/06-naming.md`](docs/06-naming.md) | How the name was chosen, and what it still needs |
 | [`docs/09-inheritance.md`](docs/09-inheritance.md) | What carries over from the predecessor, and what does not |
 | [`docs/adr/`](docs/adr/) | Decisions, numbered and immutable once accepted |
-| [`docs/design/`](docs/design/) | The HTML design canvas: components, screens, flows |
+| [`docs/design/`](docs/design/) | The design canvas: components, screens, flows |
 
 ## The principles, in short
 

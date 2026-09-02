@@ -1,5 +1,16 @@
 # Naming
 
+**Decided 2026-09-02: Earshot.** *Your money, within earshot.*
+
+Still to do: **trademark clearance** in classes 9 (software) and 36 (financial services), in
+Pakistan and at least one of US/EU; and confirming the domain and package id are free. Store
+search is not clearance -- see the section immediately below.
+
+The rest of this document is the reasoning that got there, kept because the rejected candidates
+and the reasons they were rejected are worth not rediscovering.
+
+---
+
 Checked 2026-09-02, against Google Play and general web search.
 
 ## First, the limit of this check
@@ -172,10 +183,9 @@ harder look than the others.
 - **Attune** -- *It learns how you spend, so you stop typing it in.*
 - **Fathom** -- *Works out where the money went.*
 
-## My recommendation
+## The decision
 
-Given that Usman likes **Overheard**: **`Earshot`**, with **`Overheard Money`** as the
-zero-risk fallback and **`Attune`** as the option that best signals a learning system.
+**Earshot.** Chosen 2026-09-02.
 
 Earshot keeps everything he responded to in Overheard -- the mechanism, the slight cheek, the
 fact that it is unlike every other finance app name -- while dropping the one thing that would
@@ -183,11 +193,10 @@ have worked against it. An app that reads your notifications should probably not
 eavesdropping; being *within earshot* is the same idea told from the user's side rather than the
 app's.
 
-If the learning system needs to be louder than that, **Attune** is the word that does it, and it
-does it without a buzzword or a suffix.
-
-**Inkling** and **Reckoner** remain on the list and are still good. They lost only because
-Overheard is what he actually likes, and the shortest path is to fix what is wrong with it.
+If the learning system ever needs to be louder than that, **Attune** was the word that did it, and
+**Overheard Money** remains the zero-risk fallback if clearance turns awkward. **Inkling** and
+**Reckoner** were both good and lost only because Overheard is what he actually responded to, and
+the shortest path was to fix the one thing wrong with it.
 
 ## What to do next
 
