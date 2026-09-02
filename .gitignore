@@ -1,0 +1,41 @@
+# Never commit real financial data. Templates with invented digits only.
+*.corpus.txt
+corpus/
+statements/
+exports/
+private/
+*.token
+*token*.json
+secrets/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.keystore
+*.jks
+
+# Android
+*.apk
+*.aab
+build/
+.gradle/
+local.properties
+captures/
+.cxx/
+
+# IDE / OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python (the corpus laboratory, if it ever lives here)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Git Bash artifact: hooks redirecting to >NUL create a real file here
+NUL
