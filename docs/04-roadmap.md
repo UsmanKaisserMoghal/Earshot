@@ -12,11 +12,15 @@ put records is untestable. So the spine comes first, thinly, and capture arrives
 
 The only stage with no Kotlin, and the one most likely to be skipped and regretted.
 
-- [ ] The HTML design canvas: tokens, component sheet, the five destinations, the three critical
-      screens, the flow diagrams, the trust map. See [`03-design-system.md`](03-design-system.md).
+- [x] **Three visual directions** drawn as phone artboards, so the choice is looked at rather
+      than argued. See [`05-design-research.md`](05-design-research.md).
+- [ ] **Pick a direction**, then rebuild the canvas in it: tokens, component sheet, the five
+      destinations, the three critical screens, the capture flow, the trust map.
 - [ ] Decide the name. It reaches into the package id and is expensive later.
-- [ ] Decide the four open questions in `02-scope.md`: cash, default taxonomy, budget model,
-      what "account" means for a phone-number wallet.
+- [ ] Decide the remaining open questions in `02-scope.md`: cash, default taxonomy, and what
+      "account" means for a phone-number wallet. (Budgets are settled: both models, per budget.)
+- [ ] **Trademark clearance on the chosen name.** App-store and web search is not clearance;
+      see `06-naming.md`.
 
 **Done when** the review card and the certainty states can be pointed at, not described.
 

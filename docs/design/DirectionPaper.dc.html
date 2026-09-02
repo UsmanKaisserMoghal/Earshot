@@ -1,0 +1,121 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: 'Instrument Sans', system-ui, sans-serif; }
+    a { color: #16513B; } a:hover { color: #0E3325; }
+    .num { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum'; }
+  </style>
+</helmet>
+
+<div style="width: 390px; height: 844px; background: #FBF9F5; color: #1A1917; display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden;">
+
+  <div style="flex-grow: 1; overflow: hidden; display: flex; flex-direction: column; gap: 22px; padding: 26px 20px 0;">
+
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <div style="font-size: 26px; font-weight: 700; letter-spacing: -0.02em;">Wednesday</div>
+      <div style="width: 48px; height: 48px; border-radius: 24px; background: #EFEAE1; display: flex; align-items: center; justify-content: center;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5A564E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="font-size: 14px; font-weight: 500; color: #6E6A62;">Across 6 accounts</div>
+      <div class="num" style="font-size: 42px; font-weight: 700; letter-spacing: -0.03em; line-height: 46px;">412,880<span style="color: #A8A398;">.55</span></div>
+      <div style="font-size: 14px; color: #8A857B;">Updated 4 minutes ago</div>
+    </div>
+
+    <div style="background: #16513B; border-radius: 24px; padding: 20px; display: flex; align-items: center; gap: 16px;">
+      <div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1;">
+        <div style="font-size: 18px; font-weight: 600; color: #FFFFFF;">7 waiting for you</div>
+        <div style="font-size: 14px; color: #A8CFBC;">Captured since yesterday</div>
+      </div>
+      <div style="min-height: 48px; display: flex; align-items: center; padding: 0 20px; border-radius: 24px; background: #FBF9F5; color: #16513B; font-size: 15px; font-weight: 600;">Review</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="font-size: 14px; font-weight: 600; color: #6E6A62;">Accounts</div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;">
+        <div style="background: #FFFFFF; border: 1px solid #EAE5DC; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 7px;">
+          <div style="font-size: 14px; color: #6E6A62; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">FBL Payroll</div>
+          <div class="num" style="font-size: 19px; font-weight: 600;">238,410</div>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #EAE5DC; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 7px;">
+          <div style="font-size: 14px; color: #6E6A62; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Faysal</div>
+          <div class="num" style="font-size: 19px; font-weight: 600;">96,220</div>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #EAE5DC; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 7px;">
+          <div style="font-size: 14px; color: #6E6A62; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">EasyPaisa</div>
+          <div class="num" style="font-size: 19px; font-weight: 600;">41,050</div>
+        </div>
+        <div style="background: #FFF3EE; border: 1px solid #F0CFC0; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 7px;">
+          <div style="font-size: 14px; color: #A85D3C; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">SadaPay</div>
+          <div style="display: flex; align-items: center; gap: 7px;">
+            <div class="num" style="font-size: 19px; font-weight: 600;">8,900</div>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C2603A" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5M12 16.5v.01"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="font-size: 14px; font-weight: 600; color: #6E6A62;">Today</div>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div style="background: #FFFFFF; border: 1px solid #EAE5DC; border-radius: 20px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 56px; box-sizing: border-box;">
+          <div style="width: 40px; height: 40px; border-radius: 20px; background: #EFEAE1; flex-shrink: 0;"></div>
+          <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0;">
+            <div style="font-size: 16px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Al Fatah</div>
+            <div style="font-size: 14px; color: #8A857B;">Groceries</div>
+          </div>
+          <div class="num" style="font-size: 16px; font-weight: 600;">-3,480</div>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #EAE5DC; border-radius: 20px; display: flex; align-items: center; gap: 14px; padding: 14px 16px; min-height: 56px; box-sizing: border-box;">
+          <div style="width: 40px; height: 40px; border-radius: 20px; background: #EFEAE1; flex-shrink: 0;"></div>
+          <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0;">
+            <div style="font-size: 16px; font-weight: 500;">Salary</div>
+            <div style="font-size: 14px; color: #8A857B;">Income</div>
+          </div>
+          <div class="num" style="font-size: 16px; font-weight: 700;">+250,000</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="display: flex; background: #F4F0E8; border-top: 1px solid #EAE5DC; padding: 10px 6px 22px;">
+    <div style="flex-grow: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;">
+      <div style="width: 56px; height: 30px; border-radius: 15px; background: #CFE3D8; display: flex; align-items: center; justify-content: center;">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#16513B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+      </div>
+      <div style="font-size: 12px; color: #16513B; font-weight: 600;">Today</div>
+    </div>
+    <div style="flex-grow: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; position: relative;">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#5A564E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16M4 12h16M4 19h9"/></svg>
+      <div style="font-size: 12px; color: #5A564E;">Review</div>
+      <div class="num" style="position: absolute; top: 0; right: 20px; min-width: 20px; height: 20px; border-radius: 10px; background: #C2603A; color: #FFFFFF; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;">7</div>
+    </div>
+    <div style="flex-grow: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#5A564E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>
+      <div style="font-size: 12px; color: #5A564E;">Ledger</div>
+    </div>
+    <div style="flex-grow: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#5A564E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16"/><path d="M8 15v-4M13 15V8M18 15v-6"/></svg>
+      <div style="font-size: 12px; color: #5A564E;">Plan</div>
+    </div>
+    <div style="flex-grow: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#5A564E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12 16 8"/></svg>
+      <div style="font-size: 12px; color: #5A564E;">Insight</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

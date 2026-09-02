@@ -2,8 +2,9 @@
 
 **A personal finance app that fills itself in.**
 
-Working name: **Hisaab** (Urdu/Arabic, "account" or "reckoning" -- as in *hisaab rakhna*, to keep
-account). Not final; see the naming note at the end.
+**The name is unresolved.** `Hisaab` was the working name and it is out: nine finance apps on
+Google Play already use it or `Hisab`. The repo folder keeps the name until a replacement is
+chosen. Shortlist and reasoning: [`06-naming.md`](06-naming.md).
 
 ## The one-sentence version
 
@@ -102,11 +103,11 @@ Every arrow is reversible and every step keeps its evidence.
 
 ## Naming
 
-`Hisaab` is a working name. It means "account/reckoning" in Urdu, Arabic and Hindi, it is short,
-it is pronounceable in English, and it points at the markets where this matters most.
+See [`06-naming.md`](06-naming.md). The short version: `Hisaab` is taken nine times over, and the
+whole regional financial vocabulary is exhausted -- every word for account, ledger, clerk or
+balance in Urdu, Hindi and Arabic is already an expense app. The shortlist therefore comes from
+what the app *does*: **Inkling**, **Reckoner**, **Sift**, **Margin**, **Overheard**, **Tacit**,
+**Nota**.
 
-Alternatives worth a moment: **Tally** (clear, generic, likely contested), **Passbook** (evocative
-of exactly this, but Apple used it), **Earshot** (accurate about the mechanism, possibly unnerving
-for a finance app), **Nisaab**, **Khata** (Hindi/Urdu ledger, already used by several fintechs).
-
-Decide before the first public commit, because it reaches into the package id.
+Decide before the first public commit, because it reaches into the package id -- the one thing
+that cannot be changed after publishing.

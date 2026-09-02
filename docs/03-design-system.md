@@ -4,6 +4,16 @@ UI/UX is not a finishing pass here. In a capture app the interface **is** the tr
 the user is being asked to believe that a machine read their bank alerts correctly. Everything
 below serves that.
 
+**Mobile-first is literal, not a slogan.** There is no web layer and none is planned, so every
+artefact -- including the specification sheets -- is authored at phone width. A design that
+cannot be read on the device it ships to is the wrong artefact.
+
+**Material 3 Expressive is the substrate.** It shipped with Android 16 after 46 rounds of
+research with 18,000 participants, it is what the device already looks like, and it is free.
+Inventing a look from scratch means paying for every component twice and landing somewhere less
+coherent. Our identity comes from the seed colour, the type choice, and the six components that
+are genuinely ours. See [`05-design-research.md`](05-design-research.md).
+
 ## The design problem, stated honestly
 
 Three things make this app harder to design than a normal finance tracker.
@@ -53,6 +63,9 @@ people stop reading the marks.
 
 ## Colour
 
+**Three directions are drawn rather than argued** -- Expressive, Paper and Signal -- because a
+palette is a thing to look at. See the design canvas. What follows holds whichever wins.
+
 Money apps default to red-and-green and it is a mistake on three counts: red/green is the most
 common colour-blindness pair, red reads as *error* rather than *outgoing*, and a screen mostly
 made of expenses becomes mostly red, which is exhausting and meaningless.
@@ -67,6 +80,10 @@ made of expenses becomes mostly red, which is exhausting and meaningless.
   for a phone opened at a shop counter.
 
 ## Type and number formatting
+
+**Sizing is Material 3's, not the web's.** Body 16sp, secondary 14sp, navigation labels 12sp
+minimum, touch targets 48dp and 56dp for list rows. The first pass used 10px nav labels and 12px
+secondary text, which is a web density on a phone.
 
 - One family, two or three weights. Money in **tabular figures**, always, so columns align.
 - Currency symbol subdued relative to the digits; the digits are the content.
@@ -142,12 +159,18 @@ interface; this is the interface's vocabulary written down once.
 
 ## Implementation
 
-Compose with Material 3 as the substrate, and a project theme on top of it -- not Material's
-defaults wearing a brand colour. Specifically:
+Compose with Material 3 Expressive as the substrate and a project theme on top -- not Material's
+defaults wearing a brand colour, and not a parallel design system either.
 
-- Design tokens in one file, mirroring the HTML canvas.
+- **Theme generated, not hand-written.** Material Theme Builder turns one seed colour into the
+  full tonal palette and the Compose theme file. Forty colour roles is not a thing to pick by
+  hand.
+- Design tokens in one file, mirroring the canvas.
 - A component layer (`ui/components`) so a money row is written once.
 - `LazyColumn` plus `SwipeToDismissBox` for the review queue: the gesture already exists.
-- Vico for charts, Glance for widgets.
+- Vico for charts, Glance for widgets, `material-icons-extended` referenced individually.
+- **Build custom only where the product is genuinely different**: the review card, the certainty
+  marks, the evidence panel, the enrich diff, the gap notice, the teaching card. Six components
+  out of sixty; everything else is Material 3 themed.
 - Every component built for light, dark, large text, and long strings, because a merchant name
   from a POS terminal is not a designed string.

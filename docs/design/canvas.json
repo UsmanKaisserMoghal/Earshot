@@ -1,27 +1,14 @@
 {
-  "pages": [
-    { "id": "page-1", "name": "Foundations" },
-    { "id": "page-2", "name": "Screens" },
-    { "id": "page-3", "name": "Capture flow" }
-  ],
   "artboards": [
-    { "file": "Main.dc.html", "page": "page-1", "x": 0, "y": 0, "w": 900, "h": 1180, "title": "Foundations" },
-    { "file": "Certainty.dc.html", "page": "page-1", "x": 1000, "y": 0, "w": 820, "h": 1180 },
-    { "file": "ReviewCard.dc.html", "page": "page-1", "x": 1920, "y": 0, "w": 1120, "h": 1180, "title": "Review card" },
-
-    { "file": "Today.dc.html", "page": "page-2", "x": 0, "y": 0, "w": 390, "h": 844 },
-    { "file": "Review.dc.html", "page": "page-2", "x": 490, "y": 0, "w": 390, "h": 844 },
-    { "file": "Ledger.dc.html", "page": "page-2", "x": 980, "y": 0, "w": 390, "h": 844 },
-    { "file": "Plan.dc.html", "page": "page-2", "x": 1470, "y": 0, "w": 390, "h": 844 },
-    { "file": "Insight.dc.html", "page": "page-2", "x": 1960, "y": 0, "w": 390, "h": 844 },
-
-    { "file": "CaptureFlow.dc.html", "page": "page-3", "x": 0, "y": 0, "w": 1620, "h": 1080, "title": "Capture flow" }
+    { "file": "Main.dc.html", "x": 0, "y": 0, "w": 390, "h": 844, "title": "A -- Expressive" },
+    { "file": "DirectionPaper.dc.html", "x": 490, "y": 0, "w": 390, "h": 844, "title": "B -- Paper" },
+    { "file": "DirectionSignal.dc.html", "x": 980, "y": 0, "w": 390, "h": 844, "title": "C -- Signal" }
   ],
   "annotations": [
-    { "id": "note-foundations", "page": "page-1", "x": 0, "y": -150, "w": 520, "text": "Every token here maps one-to-one to a value in the Compose theme.\n\nIf a colour or size is not on this page, it does not exist in the app." },
-    { "id": "note-certainty", "page": "page-1", "x": 1000, "y": -150, "w": 520, "text": "The system no other finance app has.\n\nUncertainty attaches to the FIELD, not the record. Marking whole rows 'unsure' is what teaches people to stop reading the marks." },
-    { "id": "note-screens", "page": "page-2", "x": 0, "y": -150, "w": 620, "text": "390x844. No fake status bar: the real one renders on top.\n\nFive destinations. Review carries a count, and that count is the honesty mechanism -- a capture pipeline whose backlog grows quietly is one you will stop trusting." },
-    { "id": "note-flow", "page": "page-3", "x": 0, "y": -150, "w": 640, "text": "Drawn from measured behaviour, not theory: 8,316 real bank alerts across five Pakistani institutions.\n\nThe 11.6% figure is the share that carry a real amount and are not transactions." }
+    { "id": "note-brief", "x": 0, "y": -230, "w": 900, "text": "PICK A DIRECTION -- same screen, three visual languages.\n\nAll three are phone-first at 390x844, with Material 3 sizing: 16sp body, 12sp nav labels, 48-56dp touch targets. The first pass was a web layout wearing a phone frame; this is not.\n\nOne rule survives from that pass, because it is about legibility rather than taste: direction is carried by sign and weight, never by red/green. It is the commonest colour-blindness collision, red reads as 'error' rather than 'outgoing', and a month of expenses rendered mostly red stops meaning anything." },
+    { "id": "note-a", "x": 0, "y": 890, "w": 390, "text": "A -- EXPRESSIVE  (recommended)\n\nMaterial 3 Expressive, the native Android idiom: tonal containers, generous rounding, colour-blocked cards, Outfit type.\n\nFor: cheapest to build, because it is what the toolkit already does. Most modern. Ready for dynamic colour from the wallpaper.\n\nAgainst: the most 'Google-looking'. Less ownable as a brand." },
+    { "id": "note-b", "x": 490, "y": 890, "w": 390, "text": "B -- PAPER\n\nLight, warm, editorial. Deep green accent, Instrument Sans. Closest to Copilot Money, the app most often called the best-looking in this category.\n\nFor: calm and trustworthy. Reads well in daylight, which is where a shop counter is.\n\nAgainst: the safest of the three, and the least distinctive. Light-first means a bright screen at night." },
+    { "id": "note-c", "x": 980, "y": 890, "w": 390, "text": "C -- SIGNAL\n\nTrue-neutral near-black, one high-chroma accent, Space Grotesk. Technical and high-contrast.\n\nFor: the most ownable and the most striking. Excellent glanceability. Dark-first suits a phone pulled out at a counter.\n\nAgainst: acid lime is a strong commitment and can read as crypto rather than finance. Hardest to keep calm as features accumulate." }
   ],
-  "launch": { "view": "canvas", "page": "page-1" }
+  "launch": { "view": "canvas" }
 }

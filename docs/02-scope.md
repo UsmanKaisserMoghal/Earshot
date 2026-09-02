@@ -41,8 +41,14 @@ Nothing works without these, and they are worth nothing on their own.
 
 The point at which someone with no other app installed is properly served.
 
-- **Budgets**: per category and label, per period, with rollover, and burn-down against actual
-  shape rather than a single number.
+- **Budgets, both models, user's choice per budget.** They are different mental models and each
+  suits different money:
+  - **Period** -- a ceiling per category per month, with rollover optional. Suits variable
+    spending you want to observe: groceries, fuel, dining.
+  - **Envelope** -- money assigned into named envelopes until income is fully allocated, and
+    spending draws an envelope down. Suits committed money: rent, school fees, a repayment.
+  Both read from the same records; only the allocation model differs. Burn-down is shown against
+  elapsed time, never as a bare percentage -- a bar without the date mark is not information.
 - **Scheduled and recurring**: standing orders, subscriptions, salary. Predicted, then matched to
   the real transaction when it arrives, then closed.
 - **Debts and loans**: money lent and borrowed, per person, with repayment schedules and running
@@ -98,7 +104,8 @@ Naming these is as useful as naming what is in.
   breakdown is not. Prompting after a withdrawal is promising and easy to get wrong.
 - **How much of the taxonomy to ship.** A default category tree is a strong opinion. Starting
   empty is honest and feels broken.
-- **Whether budgets are periods or envelopes.** They are different mental models and supporting
-  both badly is worse than picking one.
+- ~~Whether budgets are periods or envelopes.~~ **Decided: both, chosen per budget.** The open
+  part is narrower and still real -- what the app does when the two models disagree about the
+  same money, and which one a new user is offered first.
 - **What "account" means for a wallet keyed on a phone number.** The predecessor found one tail
   shared by four institutions, which broke a natural assumption.

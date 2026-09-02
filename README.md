@@ -1,4 +1,4 @@
-# Hisaab
+# Hisaab *(working name -- being replaced)*
 
 **A personal finance app for Android that fills itself in.**
 
@@ -6,7 +6,9 @@ It reads the bank alerts already arriving on your phone -- push notifications an
 what happened, and asks you only about the parts it cannot settle on its own. No bank login, no
 aggregator, no server. Everything lives encrypted on the device.
 
-*Working name.* See the naming note in [`docs/00-vision.md`](docs/00-vision.md).
+**The name is being replaced.** `Hisaab` collides with nine finance apps on Google Play, and the
+whole regional ledger vocabulary is equally crowded. Shortlist, reasoning and the trademark
+caveat: [`docs/06-naming.md`](docs/06-naming.md).
 
 ## Status
 
@@ -42,6 +44,8 @@ capture mechanism cannot exist on iOS. See [`docs/adr/0001-android-only.md`](doc
 | [`docs/02-scope.md`](docs/02-scope.md) | Every feature, staged, plus what is out of scope |
 | [`docs/03-design-system.md`](docs/03-design-system.md) | UI/UX, and the visual language of certainty |
 | [`docs/04-roadmap.md`](docs/04-roadmap.md) | Order of work and the standing gates |
+| [`docs/05-design-research.md`](docs/05-design-research.md) | What good looks like in 2026, and what to reuse rather than build |
+| [`docs/06-naming.md`](docs/06-naming.md) | Why Hisaab is out, and what replaces it |
 | [`docs/09-inheritance.md`](docs/09-inheritance.md) | What carries over from the predecessor, and what does not |
 | [`docs/adr/`](docs/adr/) | Decisions, numbered and immutable once accepted |
 | [`docs/design/`](docs/design/) | The HTML design canvas: components, screens, flows |
