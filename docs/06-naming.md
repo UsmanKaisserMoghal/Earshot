@@ -96,15 +96,98 @@ Against: TacitMoney already exists (investment management). Closer than the othe
 
 Short, soft, international, no baggage. Weakest on description, strongest on availability.
 
+## Making a name carry the product
+
+Usman likes **Overheard** but wants it to say two more things: that this is about money, and that
+there is a system inside that learns. Worth separating those, because one is easy and the other
+is a trap.
+
+### The trap: naming the AI
+
+**Do not put the intelligence in the name.** Every `___AI` and `Smart___` from 2023 already reads
+as dated, and the ones that will age worst are the ones that made it the whole identity. Two
+further reasons specific to this app:
+
+- **It would misrepresent the product.** The first principle here is that *no model decides a
+  fact*. Leading with AI promises the opposite of what is being built, and the people most likely
+  to trust a private, on-device finance app are exactly the people that promise repels.
+- **The learning is meant to disappear.** The whole design of the learning loop is to promote
+  knowledge down into plain rules, so the model does less over time. Naming the app after the
+  part that is supposed to shrink is backwards.
+
+The intelligence belongs in the tagline, the onboarding and the behaviour. Not the wordmark.
+
+### The real lever: pick a word that implies judgement, not storage
+
+This is how a name signals intelligence without saying it. Compare the two semantic fields:
+
+- **Storage words** -- ledger, book, khata, tally, vault, wallet. They describe a container. A
+  container does not learn; it holds. This is also the exhausted half of the dictionary.
+- **Perception words** -- overheard, earshot, attune, discern, fathom. They describe an agent
+  doing something. A thing that listens and works out what it heard is *already* implying a mind,
+  and it does so without a single buzzword.
+
+Every candidate below is from the second field. That is the answer to "how do I signal the AI":
+by the semantic field of the word, not by a suffix.
+
+### The one that got away
+
+**Hearsay** was the best conceptual fit found anywhere in this search. It is the legal term for
+testimony that cannot be admitted until it is corroborated -- which is precisely what a bank
+alert is, and precisely what this app does to it. "Your bank tells you things. We check."
+
+It is blocked. **Hearsay Systems** is an established software company *in financial services*.
+Same industry, same software class. Not worth the fight.
+
+### Four routes from Overheard
+
+**Route A -- keep it, add the category word: `Overheard Money`.**
+Exactly how Copilot Money and Monarch Money solve this. The distinctive word stays distinctive,
+and "Money" does the domain work in the store listing and nowhere else. Cheapest possible fix,
+and it changes nothing about what he already likes.
+
+**Route B -- soften the mechanism: `Earshot`.**
+Same idea, less surveillance in the connotation. "Overheard" is something done *to* you;
+"earshot" is a range you are inside. It also sounds like a product rather than a confession.
+Clear on Play in this category. *"Everything your money says, within earshot."*
+
+**Route C -- hearing plus learning, in one word: `Attune`.**
+To attune is both to bring into harmony and to become accustomed to something. It is the only
+single word found that carries listening *and* adaptation. *"It attunes to how you spend."* That
+sentence signals a learning system without the word AI appearing anywhere. Clear on Play in this
+category.
+
+**Route D -- the deeper metaphor: `Fathom`.**
+A fathom is a depth found by sounding -- measuring what you cannot see by listening for the
+bottom. To fathom is to understand. Measurement, listening and comprehension in one short word,
+and it fits a system that reconstructs your finances from echoes rather than by looking directly.
+
+Against: Fathom Analytics and Fathom (the meeting notetaker) both exist in software. Needs a
+harder look than the others.
+
+### Taglines, which is where the meaning actually lands
+
+- **Overheard Money** -- *Your bank already told you. Something was listening.*
+- **Earshot** -- *Your money, within earshot.*
+- **Attune** -- *It learns how you spend, so you stop typing it in.*
+- **Fathom** -- *Works out where the money went.*
+
 ## My recommendation
 
-**Inkling**, then **Reckoner**.
+Given that Usman likes **Overheard**: **`Earshot`**, with **`Overheard Money`** as the
+zero-risk fallback and **`Attune`** as the option that best signals a learning system.
 
-Inkling because it describes the interaction rather than the domain: the app has an inkling, you
-confirm it. That is a more interesting and more accurate story than another word for ledger, and
-it gives an obvious visual identity. Reckoner as the fallback if the enterprise-software collision
-proves awkward -- it is unclaimed in this space and carries the reconciliation meaning that no
-other candidate does.
+Earshot keeps everything he responded to in Overheard -- the mechanism, the slight cheek, the
+fact that it is unlike every other finance app name -- while dropping the one thing that would
+have worked against it. An app that reads your notifications should probably not be named after
+eavesdropping; being *within earshot* is the same idea told from the user's side rather than the
+app's.
+
+If the learning system needs to be louder than that, **Attune** is the word that does it, and it
+does it without a buzzword or a suffix.
+
+**Inkling** and **Reckoner** remain on the list and are still good. They lost only because
+Overheard is what he actually likes, and the shortest path is to fix what is wrong with it.
 
 ## What to do next
 
