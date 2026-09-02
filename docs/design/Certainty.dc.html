@@ -1,0 +1,163 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    body { margin: 0; font-family: 'Instrument Sans', system-ui, sans-serif; }
+    a { color: #E0A458; } a:hover { color: #EFC28C; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .cap { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6A60; }
+    .guess { text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 4px; text-decoration-color: #7A6A48; }
+  </style>
+</helmet>
+
+<div style="background: #12110E; color: #F0EDE4; padding: 40px; min-height: 100%; box-sizing: border-box;">
+
+  <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px;">
+    <div class="cap">Hisaab / Certainty</div>
+    <div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em;">Six states, one language</div>
+    <div style="font-size: 15px; line-height: 22px; color: #A8A398; max-width: 620px;">The app is often uncertain and must say so without becoming noise. This is the system no other finance app has, and it is the reason a user can trust a machine that read their bank alerts.</div>
+  </div>
+
+  <div style="display: flex; gap: 10px; padding: 14px 16px; background: #1B1A16; border-radius: 8px; border-left: 2px solid #E0A458; margin-bottom: 28px;">
+    <div style="font-size: 13px; line-height: 20px; color: #A8A398;"><span style="color: #F0EDE4; font-weight: 500;">Uncertainty attaches to the field, not the record.</span> An amount that is certain beside a category that is a guess should look exactly like that. Marking whole rows &ldquo;unsure&rdquo; is what teaches people to stop reading the marks.</div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+
+    <!-- CONFIRMED -->
+    <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="font-size: 15px; font-weight: 600;">Confirmed</div>
+        <div style="font-size: 13px; line-height: 18px; color: #6E6A60;">You decided, or a statement proved it.</div>
+      </div>
+      <div style="background: #1B1A16; border-radius: 8px; display: flex; align-items: center; gap: 14px; padding: 14px 16px;">
+        <div style="width: 34px; height: 34px; border-radius: 6px; background: #2E2C25; flex-shrink: 0;"></div>
+        <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0;">
+          <div style="font-size: 15px; font-weight: 500;">Al Fatah</div>
+          <div style="font-size: 13px; color: #6E6A60;">Groceries &middot; FBL Payroll</div>
+        </div>
+        <div class="mono" style="font-size: 15px; font-weight: 500;">-3,480.00</div>
+      </div>
+    </div>
+
+    <!-- AUTO -->
+    <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="font-size: 15px; font-weight: 600;">Auto</div>
+        <div style="font-size: 13px; line-height: 18px; color: #6E6A60;">A rule that earned it wrote this.</div>
+      </div>
+      <div style="background: #1B1A16; border-radius: 8px; display: flex; align-items: center; gap: 14px; padding: 14px 16px;">
+        <div style="width: 34px; height: 34px; border-radius: 6px; background: #2E2C25; flex-shrink: 0;"></div>
+        <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0;">
+          <div style="display: flex; align-items: center; gap: 7px;">
+            <div style="font-size: 15px; font-weight: 500;">Attock Petroleum</div>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#6E6A60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>
+          </div>
+          <div style="font-size: 13px; color: #6E6A60;">Fuel &middot; FBL Payroll &middot; faysal/sms-card</div>
+        </div>
+        <div class="mono" style="font-size: 15px; font-weight: 500;">-8,000.00</div>
+      </div>
+    </div>
+
+    <!-- PROPOSED -->
+    <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="font-size: 15px; font-weight: 600;">Proposed</div>
+        <div style="font-size: 13px; line-height: 18px; color: #6E6A60;">Captured and parsed, waiting for you.</div>
+      </div>
+      <div style="background: #1B1A16; border-radius: 8px; border-left: 2px solid #E0A458; display: flex; align-items: center; gap: 14px; padding: 14px 16px;">
+        <div style="width: 34px; height: 34px; border-radius: 6px; background: #2E2C25; flex-shrink: 0;"></div>
+        <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0;">
+          <div style="font-size: 15px; font-weight: 500;">Loafology Bakery</div>
+          <div style="font-size: 13px; color: #6E6A60;">Dining &middot; EasyPaisa</div>
+        </div>
+        <div class="mono" style="font-size: 15px; font-weight: 500;">-2,150.00</div>
+      </div>
+    </div>
+
+    <!-- UNSURE -->
+    <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="font-size: 15px; font-weight: 600;">Unsure</div>
+        <div style="font-size: 13px; line-height: 18px; color: #6E6A60;">Marked on the guessed field only.</div>
+      </div>
+      <div style="background: #1B1A16; border-radius: 8px; border-left: 2px solid #E0A458; display: flex; align-items: center; gap: 14px; padding: 14px 16px;">
+        <div style="width: 34px; height: 34px; border-radius: 6px; background: #2E2C25; flex-shrink: 0;"></div>
+        <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0;">
+          <div style="font-size: 15px; font-weight: 500;">SECOND CUP COFFEE COMPA</div>
+          <div style="font-size: 13px; color: #6E6A60;"><span class="guess" style="color: #A8A398;">Dining</span> &middot; EasyPaisa</div>
+        </div>
+        <div class="mono" style="font-size: 15px; font-weight: 500;">-980.00</div>
+      </div>
+    </div>
+
+    <!-- CONFLICT -->
+    <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="font-size: 15px; font-weight: 600;">Conflict</div>
+        <div style="font-size: 13px; line-height: 18px; color: #6E6A60;">Two sources disagree. Neither is chosen.</div>
+      </div>
+      <div style="background: #1B1A16; border-radius: 8px; border-left: 2px solid #E07A5F; display: flex; flex-direction: column; gap: 12px; padding: 14px 16px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="width: 34px; height: 34px; border-radius: 6px; background: #2E2C25; flex-shrink: 0;"></div>
+          <div style="display: flex; flex-direction: column; gap: 3px; flex-grow: 1; min-width: 0;">
+            <div style="font-size: 15px; font-weight: 500;">Shaheen Chemist</div>
+            <div style="font-size: 13px; color: #E07A5F;">Your entry and the alert disagree</div>
+          </div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <div style="flex-grow: 1; background: #232219; border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;">
+            <div class="cap" style="color: #6E6A60;">You typed</div>
+            <div class="mono" style="font-size: 15px; font-weight: 500;">-3,500.00</div>
+          </div>
+          <div style="flex-grow: 1; background: #232219; border-radius: 6px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px;">
+            <div class="cap" style="color: #6E6A60;">The bank said</div>
+            <div class="mono" style="font-size: 15px; font-weight: 500;">-3,485.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAP -->
+    <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 20px; align-items: start;">
+      <div style="display: flex; flex-direction: column; gap: 4px;">
+        <div style="font-size: 15px; font-weight: 600;">Gap</div>
+        <div style="font-size: 13px; line-height: 18px; color: #6E6A60;">The arithmetic says something is missing.</div>
+      </div>
+      <div style="background: #1B1A16; border-radius: 8px; border-left: 2px solid #E07A5F; display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px;">
+        <div style="width: 34px; height: 34px; border-radius: 6px; background: #2E2C25; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E07A5F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 5px; flex-grow: 1; min-width: 0;">
+          <div style="font-size: 15px; font-weight: 500;">SadaPay is <span class="mono">4,200.00</span> short</div>
+          <div style="font-size: 13px; line-height: 19px; color: #A8A398;">The balance the bank stated on 30 Aug does not match what I have recorded. Something happened that I did not see.</div>
+          <div style="display: flex; gap: 8px; margin-top: 4px;">
+            <div style="min-height: 44px; display: flex; align-items: center; padding: 0 14px; border-radius: 6px; background: #E07A5F; color: #12110E; font-size: 14px; font-weight: 600;">Find it</div>
+            <div style="min-height: 44px; display: flex; align-items: center; padding: 0 14px; border-radius: 6px; background: #232219; color: #A8A398; font-size: 14px; font-weight: 500;">Add manually</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 10px;">
+    <div class="cap">Where each state comes from</div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;">
+      <div style="background: #1B1A16; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 19px; color: #A8A398;"><span style="color: #F0EDE4; font-weight: 500;">Confirmed &middot; Auto</span><br>You approved it, or a rule reached its earned threshold.</div>
+      <div style="background: #1B1A16; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 19px; color: #A8A398;"><span style="color: #F0EDE4; font-weight: 500;">Proposed &middot; Unsure</span><br>Parsed cleanly, or parsed with a field the rule could not settle.</div>
+      <div style="background: #1B1A16; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 19px; color: #A8A398;"><span style="color: #F0EDE4; font-weight: 500;">Conflict &middot; Gap</span><br>Two sources disagree, or a stated balance does not reconcile.</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

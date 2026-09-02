@@ -1,0 +1,156 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+  <style>
+    body { margin: 0; font-family: 'Instrument Sans', system-ui, sans-serif; }
+    a { color: #E0A458; } a:hover { color: #EFC28C; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .cap { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #6E6A60; }
+    .stage { background: #1B1A16; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 9px; }
+    .stitle { font-size: 15px; font-weight: 600; }
+    .sbody { font-size: 12.5px; line-height: 18px; color: #A8A398; }
+    .chip { font-size: 11px; padding: 4px 8px; border-radius: 4px; background: #232219; color: #A8A398; }
+    .arrow { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 34px; }
+  </style>
+</helmet>
+
+<div style="background: #12110E; color: #F0EDE4; padding: 40px; min-height: 100%; box-sizing: border-box;">
+
+  <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 30px;">
+    <div class="cap">Hisaab / Capture</div>
+    <div style="font-size: 30px; font-weight: 600; letter-spacing: -0.02em;">From an alert to a record</div>
+    <div style="font-size: 15px; line-height: 22px; color: #A8A398; max-width: 700px;">One message is not one record. Alerts arrive late, twice, or not at all, and a third of them carry a real amount while describing something that never moved money. Everything below exists because of that.</div>
+  </div>
+
+  <!-- pipeline -->
+  <div style="display: flex; align-items: stretch; gap: 0; margin-bottom: 26px;">
+
+    <div class="stage" style="width: 210px; flex-shrink: 0;">
+      <div class="cap" style="color: #E0A458;">On the device</div>
+      <div class="stitle">Alert arrives</div>
+      <div class="sbody">Bank push, or SMS. Checked against the allowlist <em>before</em> anything is stored.</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+        <div class="chip">notification</div><div class="chip">sms</div>
+      </div>
+    </div>
+
+    <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6E6A60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+
+    <div class="stage" style="width: 210px; flex-shrink: 0; border-left: 2px solid #E0A458;">
+      <div class="cap">1</div>
+      <div class="stitle">Observation</div>
+      <div class="sbody">Written raw and never changed. A parser fixed next year re-reads it. This is what makes parser bugs cheap.</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+        <div class="chip">immutable</div><div class="chip">re-parsable</div>
+      </div>
+    </div>
+
+    <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6E6A60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+
+    <div class="stage" style="width: 210px; flex-shrink: 0;">
+      <div class="cap">2</div>
+      <div class="stitle">Parsed</div>
+      <div class="sbody">Rule packs, ignore rules first. Amount, date, account, direction &mdash; and nothing else is allowed to decide these.</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+        <div class="chip">rules/*.json</div><div class="chip">fails loudly</div>
+      </div>
+    </div>
+
+    <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6E6A60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+
+    <div class="stage" style="width: 210px; flex-shrink: 0; border-left: 2px solid #E0A458;">
+      <div class="cap">3</div>
+      <div class="stitle">Event</div>
+      <div class="sbody">Merged into one movement of money. Reference wins; then amount and account in a window; then transfer pairing.</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+        <div class="chip">deduped</div><div class="chip">dated from content</div>
+      </div>
+    </div>
+
+    <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6E6A60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+
+    <div class="stage" style="width: 210px; flex-shrink: 0;">
+      <div class="cap">4</div>
+      <div class="stitle">Enriched</div>
+      <div class="sbody">Which account, which payee, which category, which place. Proposals only &mdash; each one marked as a guess.</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+        <div class="chip">account map</div><div class="chip">gazetteer</div>
+      </div>
+    </div>
+
+    <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6E6A60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
+
+    <div class="stage" style="width: 210px; flex-shrink: 0; border-left: 2px solid #E0A458;">
+      <div class="cap">5</div>
+      <div class="stitle">Record</div>
+      <div class="sbody">Only after you approve, or after a rule has earned auto-approve on its own record.</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+        <div class="chip">reviewed</div><div class="chip">reversible</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- the exits -->
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 26px;">
+    <div style="background: #171610; border: 1px solid #2E2C25; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 7px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6E6A60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        <div style="font-size: 14px; font-weight: 600;">Ignored</div>
+      </div>
+      <div class="sbody">Declines, 3-D Secure prompts, authorisation holds, payment requests, promotions. <span style="color: #F0EDE4;">11.6% of real bank messages carry an amount and are not transactions.</span></div>
+    </div>
+    <div style="background: #171610; border: 1px solid #2E2C25; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 7px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E0A458" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        <div style="font-size: 14px; font-weight: 600;">Enriched, not duplicated</div>
+      </div>
+      <div class="sbody">You typed the amount at the counter; the alert arrives minutes later and completes your record instead of creating a second one.</div>
+    </div>
+    <div style="background: #171610; border: 1px solid #2E2C25; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 7px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E07A5F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5M12 16.5v.01"/><circle cx="12" cy="12" r="9" stroke-width="1.7"/></svg>
+        <div style="font-size: 14px; font-weight: 600;">Gap raised</div>
+      </div>
+      <div class="sbody">Most alerts state a balance. When it disagrees with our arithmetic, the difference is named rather than hidden.</div>
+    </div>
+    <div style="background: #171610; border: 1px solid #2E2C25; border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 7px;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#A8A398" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h6a2 2 0 0 1 2 2v11a1.5 1.5 0 0 0-1.5-1.5H4Z"/><path d="M20 6h-6a2 2 0 0 0-2 2v11a1.5 1.5 0 0 1 1.5-1.5H20Z"/></svg>
+        <div style="font-size: 14px; font-weight: 600;">Corrections teach</div>
+      </div>
+      <div class="sbody">Every edit is a labelled example. Repeated corrections become a written rule; a stable rule is promoted into code you can read.</div>
+    </div>
+  </div>
+
+  <!-- trust boundary -->
+  <div style="display: flex; flex-direction: column; gap: 12px;">
+    <div class="cap">What may leave the device</div>
+    <div style="display: flex; gap: 12px; align-items: stretch;">
+      <div style="flex-grow: 1; background: #1B1A16; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 9px;">
+        <div style="font-size: 14px; font-weight: 600; color: #8FB58A;">Stays, always</div>
+        <div class="sbody">Raw messages. Coordinates. Balances. The merchant gazetteer. Learned rules. Every model, and everything a model reads. The encryption key.</div>
+      </div>
+      <div style="flex-grow: 1; background: #1B1A16; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 9px; border-left: 2px solid #E0A458;">
+        <div style="font-size: 14px; font-weight: 600;">Leaves only if you set it up</div>
+        <div class="sbody">A record pushed to an app you already use. An export you asked for. An encrypted archive to your own storage. Nothing else has a destination.</div>
+      </div>
+      <div style="flex-grow: 1; background: #1B1A16; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 9px;">
+        <div style="font-size: 14px; font-weight: 600; color: #E07A5F;">Never exists</div>
+        <div class="sbody">Bank credentials. An account on our servers. Analytics, crash reporting, attribution. A copy of your ledger we can read.</div>
+      </div>
+    </div>
+    <div style="font-size: 13px; line-height: 20px; color: #A8A398; max-width: 860px;">The notification and SMS permissions are the most invasive Android grants there are. They are defensible only because of the allowlist, because everything stays here, and because the app has no destination the user did not choose. If that ever stops being true, the permission stops being defensible.</div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>
