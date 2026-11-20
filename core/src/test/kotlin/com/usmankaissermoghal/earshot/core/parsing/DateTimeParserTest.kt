@@ -354,6 +354,23 @@ class DateTimeParserTest {
         assertEquals(listOf("H:mm:ss", "H:mm", "h:mm:ss a", "h:mm a", "h:mm:ssa", "h:mma"), DateTimeParser.DEFAULT_TIME_FORMATS)
     }
 
+    @Test
+    fun `hostile text and hostile formats return a failure and never throw - an exception escaping would crash the capture path`() {
+        val hostile =
+            listOf(
+                "\u0000", "\uD83D\uDCB0", "\uD800", "a\uDC00", "-".repeat(10_000), "9".repeat(100_000),
+                "Sept".repeat(10_000), ":".repeat(1_000), "99-Sept-99999999999999999999", "1-1-1", "0:0:0 AM",
+            )
+        for (text in hostile) {
+            val label = text.take(20)
+            assertTrue(label, DateTimeParser.parseDate(text) is DateResult.Failed)
+            assertTrue(label, DateTimeParser.parseTime(text) is TimeResult.Failed)
+            assertTrue(label, DateTimeParser.parseDate("05-Nov-2025", text) is DateResult.Ok || DateTimeParser.checkFormat(text) != null)
+            DateTimeParser.parseTime("10:45 PM", text)
+            DateTimeParser.checkFormat(text)
+        }
+    }
+
     // --- checking a format -----------------------------------------------------------------------
 
     @Test

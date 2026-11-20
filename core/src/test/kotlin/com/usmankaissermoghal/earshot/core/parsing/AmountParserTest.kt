@@ -50,6 +50,13 @@ class AmountParserTest {
     }
 
     @Test
+    fun `a value past 2 to the power 53 keeps its last digit - binary floating point would turn 9007199254740993 into 9007199254740992`() {
+        // 2^53 + 1 is the first whole number a 64-bit float cannot hold; a Long can.
+        assertEquals(9_007_199_254_740_993L, minor("9,007,199,254,740,993", "JPY"))
+        assertEquals(900_719_925_474_099_301L, minor("9,007,199,254,740,993.01"))
+    }
+
+    @Test
     fun `zero is reported as the literal zero it is - whether a zero amount is usable is the rule engine's decision`() {
         assertEquals(0L, minor("0.00"))
         assertEquals(0L, minor("0"))
