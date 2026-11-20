@@ -41,3 +41,7 @@ __pycache__/
 
 # Git Bash artifact: hooks redirecting to >NUL create a real file here
 NUL
+
+# Agent worktrees and local agent settings
+.claude/
+.commandcode/

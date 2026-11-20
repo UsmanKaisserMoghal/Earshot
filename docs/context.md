@@ -4,8 +4,13 @@ Updated 2026-11-20. This is the handover file. Read it second, after `CLAUDE.md`
 
 ## Where things stand
 
-**Specified, not started. No Kotlin exists.**
+**WP-S1 merged 2026-11-20. WP-S2 in progress. Nothing has run on the phone yet.**
 
+- S1 gave the three-module build, the version catalog, `THIRD-PARTY.md`, the licence gate, the
+  architecture tests, the hardened manifest, manual DI and an empty themed activity. The
+  conductor's own run of `gradlew clean build check :app:assembleRelease` exits 0: 29 tests
+  (core 12, cli 1, app 16); the gate examined 14, 12 and 254 modules with 0 violations; the
+  unsigned release APK is 1,149,861 bytes.
 - The plan was reviewed and reordered on 2026-11-19/20. ADRs 0004 to 0011 record the changes.
 - The build spec is [`10-spec.md`](10-spec.md). How the build is run is
   [`11-build-protocol.md`](11-build-protocol.md). The roadmap is [`04-roadmap.md`](04-roadmap.md).
@@ -13,22 +18,29 @@ Updated 2026-11-20. This is the handover file. Read it second, after `CLAUDE.md`
 
 ## Next action
 
-**WP-S1 (skeleton), then WP-S2 (an empty signed APK in `dist/`).** Nothing is blocked. At S2
-the conductor creates the release keystore at `~/.earshot/earshot-release.jks` (approved
+**WP-S2 (an empty signed APK in `dist/`), then E1 and C1 in parallel.** At S2 the conductor
+creates the release keystore at `C:/Users/UsmanKaisser/.earshot/earshot-release.jks` (approved
 2026-11-20) and reminds Usman to back it up off this machine.
 
 ## Open owner decisions
 
 Ask as plain numbered text in the message; Usman is often on mobile and cannot answer dialogs.
 
-1. **Where the release keystore is backed up.** Creating it is approved; the backup location
-   is his to choose. Ask at S2.
+1. *(closed 2026-11-20)* The release keystore is backed up by Usman to a second laptop, and
+   to an external HDD later. At S2, remind him to make the laptop copy before installing.
 2. *(closed)*
 3. **History depth for the first SMS sweep** on the phone (all of it, or from a date). Needed by
    C2/C3. Default if unanswered: the user chooses in the app at first grant.
 4. **Design approval** of the HTML screens at both depths (WP-D1). Needed before L3/L4.
 5. **Cut-over day** for switching the Python toolkit's Wallet writes off (ADR 0009). Needed at
    L7.
+6. **compileSdk 37.** The newest stable Compose (BOM 2026.11.01) and Navigation 2.10.x need
+   compileSdk 37; S1 pinned the newest that build on 36 (BOM 2026.06.01, Navigation 2.9.8).
+   Moving needs the android-37 platform installed. Not urgent; default is to stay on 36.
+7. **LGPL.** The spec forbids GPL and AGPL only, so the gate warns on LGPL and does not fail.
+   None is present today. Default if unanswered: keep warning.
+8. **Theme seed.** The S1 theme is generated from `#4C56A8` (canvas direction A). Settled with
+   decision 4 at WP-D1.
 
 ## Decisions already made (do not reopen)
 
@@ -57,8 +69,22 @@ Ask as plain numbered text in the message; Usman is often on mobile and cannot a
 - In the predecessor, the parser, account map and discovery are built and proven. The alert
   merge ladder, enrich-not-duplicate and balance corroboration were designed and **never
   implemented**; here they are new work (spec section 6).
-- Library versions are deliberately unpinned until S1 proves them with a real build. An earlier
-  research pass returned unreliable version and API claims.
+- Library versions are pinned in `gradle/libs.versions.toml` as of S1 (Gradle 9.9.2, AGP 9.5.1,
+  Kotlin 2.4.21). The catalog is the truth.
+- In agent shells `~`, `HOME` and `USERPROFILE` point at the Claude profile folder, not at
+  Usman's home. Gradle's user home is `C:/Users/UsmanKaisser/.gradle`; write absolute paths.
+- Robolectric refuses SDK 35 and 36 on JDK 17, so unit tests run at `sdk=34`. Android 16
+  behaviour is proven on the phone only.
+- The licence gate fetches each POM over the network even when the graph is cached, and this
+  machine drops DNS now and then. A `NOT CHECKED` failure means re-run, not a licence finding.
+- Gradle's Metaspace cap (768m) was hit once in a clean build without failing it. Raise it if
+  it recurs. Memory is tight: one Gradle invocation at a time, then `gradlew --stop`.
+- Fleet workers could not start on 2026-11-20 (workspace trust not accepted for the profile
+  Conduit launches them under). Usman approved native subagents in their own worktrees instead;
+  the brief, boundaries and review in `11-build-protocol.md` are unchanged. Run `claude` once in
+  this folder at the desktop and accept the dialog to restore fleet workers.
+- SQLCipher's licence needs its notice reproduced in a user-visible place in the app. Due with
+  the first APK that contains it (C1).
 - Context7 was not connected when the spec was written; official documentation was checked by
   web search instead. The AI Continuum was consulted for the parked on-device model choices.
 
@@ -76,3 +102,6 @@ Ask as plain numbered text in the message; Usman is often on mobile and cannot a
 ## Log
 
 - 2026-11-20 -- Review, ADRs 0004-0011, spec, protocol, roadmap rewrite. No code.
+- 2026-11-20 -- WP-S1 merged after two review rounds. Round 1 failed: the licence gate
+  reported 16 unretrieved POMs as "no licence". Round 2 fixed the gate to say NOT CHECKED,
+  proved the gate and the architecture tests can fail, and made screenshots compare in `check`.
