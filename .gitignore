@@ -21,6 +21,7 @@ dist/
 *.aab
 build/
 .gradle/
+.kotlin/
 local.properties
 captures/
 .cxx/
