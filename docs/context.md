@@ -4,7 +4,13 @@ Updated 2026-11-20. This is the handover file. Read it second, after `CLAUDE.md`
 
 ## Where things stand
 
-**WP-S1 merged 2026-11-20. WP-S2 in progress. Nothing has run on the phone yet.**
+**WP-S1 and WP-S2 merged 2026-11-20. Build 0.1 (1) is in `dist/`, waiting for Usman to
+install it and read the version back. Nothing has run on the phone yet.**
+
+- S2 gave release signing from four user-level Gradle properties (`earshot.release.*`, see
+  `SETUP.md`) and a version line read from the installed package. 31 tests (core 12, cli 1,
+  app 18). `dist/earshot-0.1-1.apk` is 1,261,553 bytes, v3-verified, certificate SHA-256
+  `437e5e35...1033b8`, `CN=Earshot`.
 
 - S1 gave the three-module build, the version catalog, `THIRD-PARTY.md`, the licence gate, the
   architecture tests, the hardened manifest, manual DI and an empty themed activity. The
@@ -18,9 +24,11 @@ Updated 2026-11-20. This is the handover file. Read it second, after `CLAUDE.md`
 
 ## Next action
 
-**WP-S2 (an empty signed APK in `dist/`), then E1 and C1 in parallel.** At S2 the conductor
-creates the release keystore at `C:/Users/UsmanKaisser/.earshot/earshot-release.jks` (approved
-2026-11-20) and reminds Usman to back it up off this machine.
+**Usman's check of build 0.1 (1) closes S2. E1 and C1 start in parallel now; they do not wait
+for it.** The release keystore is at `C:/Users/UsmanKaisser/.earshot/earshot-release.jks`; its
+password is only in `C:/Users/UsmanKaisser/.gradle/gradle.properties`. **Not yet backed up**:
+he copies both to the second laptop before installing. The next delivered build is
+versionCode 2.
 
 ## Open owner decisions
 
@@ -83,6 +91,8 @@ Ask as plain numbered text in the message; Usman is often on mobile and cannot a
   Conduit launches them under). Usman approved native subagents in their own worktrees instead;
   the brief, boundaries and review in `11-build-protocol.md` are unchanged. Run `claude` once in
   this folder at the desktop and accept the dialog to restore fleet workers.
+- With the keystore configured, every `assembleRelease` on this machine signs with the real
+  key. To build unsigned, pass the four `earshot.release.*` properties empty with `-P`.
 - SQLCipher's licence needs its notice reproduced in a user-visible place in the app. Due with
   the first APK that contains it (C1).
 - Context7 was not connected when the spec was written; official documentation was checked by
@@ -105,3 +115,5 @@ Ask as plain numbered text in the message; Usman is often on mobile and cannot a
 - 2026-11-20 -- WP-S1 merged after two review rounds. Round 1 failed: the licence gate
   reported 16 unretrieved POMs as "no licence". Round 2 fixed the gate to say NOT CHECKED,
   proved the gate and the architecture tests can fail, and made screenshots compare in `check`.
+- 2026-11-20 -- WP-S2 merged in one round. Keystore created. Build 0.1 (1) delivered to
+  `dist/`; device check pending.
