@@ -77,6 +77,31 @@ particular needs its terms read before any commercial release.
 - `allowBackup=false`, `usesCleartextTraffic=false`, `dataExtractionRules` denying cloud and
   device-to-device transfer.
 
+## Signing
+
+The release APK is signed from four Gradle properties, read by `app/build.gradle.kts`. They go in
+the **user-level** `gradle.properties` (the Gradle user home, `.gradle/gradle.properties` under the
+Windows user profile by default) and **never in the repo**. The build prints no path, alias or
+password.
+
+```
+earshot.release.storeFile=<absolute path to the keystore file>
+earshot.release.storePassword=<keystore password>
+earshot.release.keyAlias=<key alias>
+earshot.release.keyPassword=<key password>
+```
+
+- **All four set:** `:app:assembleRelease` signs the release APK (v2 and v3 schemes).
+- **None set (or all blank):** the release APK is unsigned and the build logs one line saying so, so
+  `build` and `check` work on a machine without the keystore. A property passed on the command
+  line (`-P`) overrides the user-level one, and an empty value counts as unset.
+- **Some but not all:** the build fails and names the missing properties. A named `storeFile` that
+  does not exist also fails, naming the property.
+
+**Back the keystore up somewhere that is not this machine.** The same certificate must sign every
+build for ever. A build signed with a different certificate cannot be installed over the top, so it
+needs an uninstall, and an uninstall destroys the database key and with it the data (ADR 0007).
+
 ## Device preparation, once
 
 The vivo X200 Pro runs OriginOS 6 (Android 16). Several of these cannot be requested by any API

@@ -7,6 +7,33 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
+// ---- Release signing (spec section 13, docs/11-build-protocol.md "Delivering a build") ---------------
+//
+// The keystore, its alias and both passwords come only from these four Gradle properties, which live
+// in the USER-LEVEL gradle.properties (the Gradle user home). Nothing about them is in the repo, and
+// nothing below prints a path, an alias or a password. The same certificate must sign every build for
+// ever: a different one cannot update an installed app, and uninstalling destroys the database key
+// (ADR 0007).
+//
+// Three states, because a half-set configuration that quietly produced an unsigned APK would look
+// deliverable and then be rejected by the phone:
+//   all four set  -> release is signed;
+//   none set      -> release stays unsigned and says so, so `build` and `check` work without the keystore;
+//   some set      -> verifyReleaseSigning fails the build and names what is missing.
+val releaseSigningPropertyNames = listOf(
+    "earshot.release.storeFile",
+    "earshot.release.storePassword",
+    "earshot.release.keyAlias",
+    "earshot.release.keyPassword",
+)
+// A blank value counts as missing: "keyPassword=" in a properties file is a mistake, not a password.
+val releaseSigningValues: Map<String, String?> = releaseSigningPropertyNames.associateWith { name ->
+    providers.gradleProperty(name).orNull?.takeIf { it.isNotBlank() }
+}
+val missingReleaseSigningProperties: List<String> =
+    releaseSigningValues.filterValues { it == null }.keys.toList()
+val releaseSigningComplete: Boolean = missingReleaseSigningProperties.isEmpty()
+
 android {
     namespace = "com.usmankaissermoghal.earshot"
     compileSdk = 36
@@ -24,13 +51,33 @@ android {
         ndk { abiFilters += "arm64-v8a" }
     }
 
+    signingConfigs {
+        // Created only when all four properties are set; an incomplete set never reaches the DSL.
+        if (releaseSigningComplete) {
+            create("release") {
+                storeFile = file(releaseSigningValues.getValue("earshot.release.storeFile")!!)
+                storePassword = releaseSigningValues.getValue("earshot.release.storePassword")
+                keyAlias = releaseSigningValues.getValue("earshot.release.keyAlias")
+                keyPassword = releaseSigningValues.getValue("earshot.release.keyPassword")
+                // Stated rather than left to AGP's defaults so a default change cannot silently drop
+                // a scheme. v1 is off by AGP itself at minSdk 24 and above (this is 29). v3 is the scheme
+                // that supports key rotation, the only route to a new certificate without an uninstall.
+                enableV2Signing = true
+                enableV3Signing = true
+            }
+        }
+    }
+
     buildTypes {
         release {
             // R8 and resource shrinking are on from the first build, so a size regression is seen
-            // the day it happens. No signing config here: delivery is WP-S2.
+            // the day it happens.
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (releaseSigningComplete) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
@@ -61,6 +108,45 @@ android {
 
 kotlin {
     jvmToolchain(17)
+}
+
+// Runs before anything is packaged or signed, and is the only place the three signing states above
+// are decided at execution time. It also runs before AGP's own validateSigningRelease, whose
+// "keystore not found" message would print the keystore path; this one names the property instead.
+val verifyReleaseSigning = tasks.register("verifyReleaseSigning") {
+    group = "verification"
+    description = "Fails a half-configured release signing setup; says so when the release is unsigned."
+    val missing = missingReleaseSigningProperties
+    val storeFile = releaseSigningValues["earshot.release.storeFile"]?.let { file(it) }
+    doLast {
+        when {
+            missing.size == releaseSigningPropertyNames.size -> logger.lifecycle(
+                "Release signing: the release APK is UNSIGNED. None of the four earshot.release.* Gradle " +
+                    "properties has a value (they belong in the user-level gradle.properties), so there is " +
+                    "no keystore to sign with. Fine for build and check; not a deliverable.",
+            )
+            missing.isNotEmpty() -> throw GradleException(
+                "Release signing is half configured, so the build stopped before packaging: missing " +
+                    "${missing.joinToString(", ")}. Set all four earshot.release.* properties in the " +
+                    "user-level gradle.properties, or none of them.",
+            )
+            !storeFile!!.isFile -> throw GradleException(
+                "earshot.release.storeFile is set but names no file that exists. Fix that property in the " +
+                    "user-level gradle.properties (or restore the keystore it should point at).",
+            )
+            else -> logger.lifecycle(
+                "Release signing: the release APK will be signed from the earshot.release.* properties (v2 and v3).",
+            )
+        }
+    }
+}
+
+// Every task that would produce or sign a release artifact waits for the check above. configureEach
+// so tasks AGP registers later are still caught.
+tasks.configureEach {
+    if (name == "packageRelease" || name == "packageReleaseBundle" || name == "validateSigningRelease") {
+        dependsOn(verifyReleaseSigning)
+    }
 }
 
 // Rule packs live in the top-level rules/ folder (spec section 3) and ship as assets/rules/*.json.

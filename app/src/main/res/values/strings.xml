@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Earshot</string>
+    <!-- app name, versionName, versionCode: "Earshot 0.1 (1)". The values are read from the installed package at runtime. -->
+    <string name="version_line">%1$s %2$s (%3$s)</string>
 </resources>

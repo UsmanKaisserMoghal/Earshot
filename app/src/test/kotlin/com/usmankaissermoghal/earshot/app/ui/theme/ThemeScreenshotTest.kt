@@ -1,14 +1,10 @@
 package com.usmankaissermoghal.earshot.app.ui.theme
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.usmankaissermoghal.earshot.app.ui.EmptyScreen
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -22,7 +18,9 @@ import org.robolectric.annotation.GraphicsMode
  *
  * Failure prevented: a design token (a colour role, the surface, the type scale) being changed by
  * accident while editing something else. Nothing else in the build would notice, because the code
- * would still compile and every behavioural test would still pass.
+ * would still compile and every behavioural test would still pass. Since S2 the image also carries
+ * the version line, so it equally catches that line becoming illegible: wrong colour role, wrong
+ * type style, or pushed off the screen.
  *
  * These tests COMPARE, they do not only record: gradle.properties sets roborazzi.test.verify=true, so
  * every `gradlew test` and `gradlew check` checks the render against the committed image and fails
@@ -40,23 +38,21 @@ class ThemeScreenshotTest {
     val compose = createComposeRule()
 
     @Test
-    fun `empty themed surface in light - the light tokens must look like the design canvas surface`() {
-        compose.setContent { EmptySurface(dark = false) }
+    fun `empty screen in light - the light tokens must look like the design canvas surface and the version line must read`() {
+        compose.setContent { EarshotTheme(darkTheme = false) { EmptyScreen(versionLine = FIXTURE_VERSION_LINE) } }
         compose.onRoot().captureRoboImage("src/test/snapshots/empty-surface-light.png")
     }
 
     @Test
-    fun `empty themed surface in dark - the dark tokens must keep a calm neutral ground`() {
-        compose.setContent { EmptySurface(dark = true) }
+    fun `empty screen in dark - the dark tokens must keep a calm neutral ground and the version line must read`() {
+        compose.setContent { EarshotTheme(darkTheme = true) { EmptyScreen(versionLine = FIXTURE_VERSION_LINE) } }
         compose.onRoot().captureRoboImage("src/test/snapshots/empty-surface-dark.png")
     }
 
-    @androidx.compose.runtime.Composable
-    private fun EmptySurface(dark: Boolean) {
-        EarshotTheme(darkTheme = dark) {
-            Surface(modifier = Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-                Box(modifier = Modifier.fillMaxSize())
-            }
-        }
+    private companion object {
+        // Deliberately not the real version. The conductor bumps versionCode on every delivered build,
+        // so an image of the real line would fail `check` after each delivery for no design reason.
+        // That the real line is the installed one is MainActivityTest's job, not this image's.
+        const val FIXTURE_VERSION_LINE = "Earshot 1.23 (45)"
     }
 }
