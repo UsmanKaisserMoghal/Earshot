@@ -2,8 +2,11 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 import org.gradle.api.artifacts.component.ProjectComponentIdentifier
+import org.gradle.api.artifacts.result.ComponentArtifactsResult
 import org.gradle.api.artifacts.result.ResolvedArtifactResult
 import org.gradle.api.artifacts.result.ResolvedComponentResult
+import org.gradle.api.artifacts.result.UnresolvedArtifactResult
+import org.gradle.api.artifacts.result.UnresolvedComponentResult
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
@@ -58,8 +61,20 @@ abstract class DependencyPolicyTask : DefaultTask() {
     @get:OutputFile
     abstract val reportFile: RegularFileProperty
 
+    // Captured while the task is being created (configuration time). Reading `Task.project` while the
+    // task runs is deprecated and fails in Gradle 10; holding the two services the task needs, and
+    // nothing else of the project, avoids that. They are not serialisable, which is why the task also
+    // declares itself incompatible with the configuration cache below.
+    @Transient
+    private val configurationContainer = project.configurations
+
+    @Transient
+    private val dependencyHandler = project.dependencies
+
+    private val projectPath: String = project.path
+
     init {
-        // The task reads the project's configurations and dependency handler while it runs.
+        // The task resolves configurations and POMs while it runs.
         notCompatibleWithConfigurationCache("resolves configurations and POMs at execution time")
         // Its true input is the resolved graph, which Gradle cannot fingerprint here. Never up to
         // date, otherwise adding a violating dependency could be hidden by a cached success.
@@ -69,8 +84,8 @@ abstract class DependencyPolicyTask : DefaultTask() {
     @TaskAction
     fun verify() {
         val configurations = configurationNames.get().map { name ->
-            project.configurations.findByName(name)
-                ?: throw GradleException("${project.path}: dependency policy names configuration '$name', which does not exist")
+            configurationContainer.findByName(name)
+                ?: throw GradleException("$projectPath: dependency policy names configuration '$name', which does not exist")
         }
 
         val violations = mutableListOf<String>()
@@ -96,7 +111,7 @@ abstract class DependencyPolicyTask : DefaultTask() {
         // A graph with no module components is a resolution that went wrong, not a clean project.
         if (unique.isEmpty()) {
             throw GradleException(
-                "${project.path}: dependency policy examined zero external components across " +
+                "$projectPath: dependency policy examined zero external components across " +
                     "${configurationNames.get()}. That is a shape mismatch, not a pass.",
             )
         }
@@ -117,9 +132,18 @@ abstract class DependencyPolicyTask : DefaultTask() {
                     "classpath. Resolved via $via"
             }
 
-            val declared = licences[key].orEmpty()
             val override = overrides["$group:$name"]
-            val verdict = classify(declared, override)
+            val verdict = when (val lookup = licences.getValue(key)) {
+                // Never accepted, and never overridable: an override says a person read the terms,
+                // and nobody can have read terms the build could not retrieve.
+                is PomLookup.NotRetrieved -> Verdict(
+                    Status.FAIL,
+                    "pom-not-retrieved",
+                    "its licence was NOT CHECKED because its POM could not be retrieved (${lookup.reason}). " +
+                        "This is a build or network failure, not a licence finding. Re-run; if it persists, fix retrieval",
+                )
+                is PomLookup.Found -> classify(lookup.licences, override)
+            }
             tally.merge(verdict.family, 1, Int::plus)
             when (verdict.status) {
                 Status.FAIL -> violations += "$key: ${verdict.message}. Resolved via $via"
@@ -129,7 +153,7 @@ abstract class DependencyPolicyTask : DefaultTask() {
         }
 
         val summary = buildString {
-            appendLine("Dependency policy for ${project.path}")
+            appendLine("Dependency policy for $projectPath")
             appendLine("  configurations examined : ${configurationNames.get().joinToString()}")
             appendLine("  components examined     : $examinedTotal (across configurations)")
             appendLine("  unique modules examined : ${unique.size}")
@@ -139,20 +163,20 @@ abstract class DependencyPolicyTask : DefaultTask() {
             appendLine("  violations              : ${violations.size}")
             violations.forEach { appendLine("    FAIL $it") }
             appendLine("  modules:")
-            unique.keys.sorted().forEach { appendLine("    $it  [${describe(licences[it].orEmpty())}]") }
+            unique.keys.sorted().forEach { appendLine("    $it  [${describe(licences.getValue(it))}]") }
         }
         reportFile.get().asFile.apply {
             parentFile.mkdirs()
             writeText(summary)
         }
         logger.lifecycle(
-            "Dependency policy ${project.path}: ${unique.size} unique modules examined " +
+            "Dependency policy $projectPath: ${unique.size} unique modules examined " +
                 "($examinedTotal component resolutions), ${warnings.size} warnings, ${violations.size} violations",
         )
         warnings.forEach { logger.warn("  WARN $it") }
         if (violations.isNotEmpty()) {
             throw GradleException(
-                "Dependency policy failed for ${project.path} with ${violations.size} violation(s):\n" +
+                "Dependency policy failed for $projectPath with ${violations.size} violation(s):\n" +
                     violations.joinToString("\n") { "  - $it" } +
                     "\nFull report: ${reportFile.get().asFile}",
             )
@@ -202,7 +226,11 @@ abstract class DependencyPolicyTask : DefaultTask() {
             return if (override != null) {
                 Verdict(Status.OK, "override", "no licence in POM; override on record: $override")
             } else {
-                Verdict(Status.FAIL, "unknown", "no licence declared in its POM or parent POMs, and no entry in the overrides file")
+                Verdict(
+                    Status.FAIL,
+                    "none-declared",
+                    "its POM was read, with its parent POMs, and declares no licence; no entry in the overrides file",
+                )
             }
         }
         val families = declared.map { it to family(it) }
@@ -235,8 +263,13 @@ abstract class DependencyPolicyTask : DefaultTask() {
         return Verdict(Status.OK, "permissive", "")
     }
 
-    private fun describe(declared: List<Licence>): String =
-        if (declared.isEmpty()) "no POM licence" else declared.joinToString(" | ") { it.name.ifBlank { it.url } }
+    private fun describe(lookup: PomLookup): String =
+        when (lookup) {
+            is PomLookup.NotRetrieved -> "POM NOT RETRIEVED: ${lookup.reason}"
+            is PomLookup.Found ->
+                if (lookup.licences.isEmpty()) "POM read, no licence declared"
+                else lookup.licences.joinToString(" | ") { it.name.ifBlank { it.url } }
+        }
 
     private fun loadOverrides(): Map<String, String> {
         val file = overridesFile.orNull?.asFile ?: return emptyMap()
@@ -248,56 +281,125 @@ abstract class DependencyPolicyTask : DefaultTask() {
 
     // ---- POM reading ---------------------------------------------------------------------------
 
-    private fun readLicences(components: Map<String, ResolvedComponentResult>): Map<String, List<Licence>> {
+    /**
+     * What reading a component's POM produced. The two cases are different failures and must stay
+     * different (hard rule 3): a POM that was read and declares nothing is a licence question for a
+     * person; a POM that was never retrieved means the licence was not checked at all.
+     */
+    private sealed interface PomLookup {
+        /** The POM, and its parents if it had no licences of its own, was read. [licences] may be empty. */
+        class Found(val licences: List<Licence>) : PomLookup
+
+        /** The POM, or a parent POM it needed, could not be retrieved or parsed. */
+        class NotRetrieved(val reason: String) : PomLookup
+    }
+
+    private fun readLicences(components: Map<String, ResolvedComponentResult>): Map<String, PomLookup> {
         val keys = components.keys.toList()
         val ids = components.values.map { it.id }.filterIsInstance<ModuleComponentIdentifier>()
 
-        val result = project.dependencies.createArtifactResolutionQuery()
-            .forComponents(ids)
-            .withArtifacts(MavenModule::class.java, MavenPomArtifact::class.java)
-            .execute()
-
-        val poms = mutableMapOf<String, File>()
-        for (component in result.resolvedComponents) {
-            val id = component.id as? ModuleComponentIdentifier ?: continue
-            val artifact = component.getArtifacts(MavenPomArtifact::class.java)
-                .filterIsInstance<ResolvedArtifactResult>().firstOrNull() ?: continue
-            poms["${id.group}:${id.module}:${id.version}"] = artifact.file
+        // A POM is fetched as its own artifact, so this query needs the network even when the
+        // dependency graph itself resolved from the Gradle cache (graphs resolve from .module files,
+        // and a POM nobody has downloaded as an artifact before is downloaded now). A dropped
+        // connection must not become a verdict, so ask again a few times before giving up, and when
+        // it does give up say so (PomLookup.NotRetrieved), never "no licence".
+        val files = mutableMapOf<String, File>()
+        var reasons = mutableMapOf<String, String>()
+        var pending = ids
+        for (attempt in 1..POM_QUERY_ATTEMPTS) {
+            val result = dependencyHandler.createArtifactResolutionQuery()
+                .forComponents(pending)
+                .withArtifacts(MavenModule::class.java, MavenPomArtifact::class.java)
+                .execute()
+            reasons = mutableMapOf()
+            for (component in result.components) {
+                val id = component.id as? ModuleComponentIdentifier ?: continue
+                val key = "${id.group}:${id.module}:${id.version}"
+                when (component) {
+                    is ComponentArtifactsResult -> {
+                        val artifacts = component.getArtifacts(MavenPomArtifact::class.java)
+                        val resolved = artifacts.filterIsInstance<ResolvedArtifactResult>().firstOrNull()
+                        if (resolved != null) {
+                            files[key] = resolved.file
+                        } else {
+                            val failure = artifacts.filterIsInstance<UnresolvedArtifactResult>().firstOrNull()?.failure
+                            reasons[key] = failure?.let { "${it.javaClass.simpleName}: ${it.message}" }
+                                ?: "the query returned the component but no POM artifact for it (${artifacts.size} artifacts of that type)"
+                        }
+                    }
+                    is UnresolvedComponentResult ->
+                        reasons[key] = "the component could not be resolved: ${component.failure.message}"
+                }
+            }
+            pending = pending.filter { "${it.group}:${it.module}:${it.version}" !in files }
+            if (pending.isEmpty()) break
+            if (attempt < POM_QUERY_ATTEMPTS) {
+                logger.warn("  ${pending.size} POM(s) not retrieved on attempt $attempt of $POM_QUERY_ATTEMPTS, retrying")
+                Thread.sleep(POM_QUERY_PAUSE_MS)
+            }
         }
 
         return keys.associateWith { key ->
-            val pom = poms[key]
-            if (pom == null) emptyList() else licencesOf(pom, depth = 0)
+            val file = files[key]
+            when {
+                file != null -> licencesOf(file, depth = 0)
+                else -> PomLookup.NotRetrieved(
+                    reasons[key] ?: "the artifact resolution query did not return this component at all",
+                )
+            }
         }
     }
 
-    private fun licencesOf(pomFile: File, depth: Int): List<Licence> {
-        val document = parse(pomFile)
-        val root = document.documentElement
+    private fun licencesOf(pomFile: File, depth: Int): PomLookup {
+        val root = try {
+            parse(pomFile).documentElement
+        } catch (e: Exception) {
+            return PomLookup.NotRetrieved("POM ${pomFile.name} could not be parsed: ${e.message}")
+        }
         val own = children(children(root, "licenses").firstOrNull(), "license").map {
             Licence(
                 name = children(it, "name").firstOrNull()?.textContent.orEmpty().trim(),
                 url = children(it, "url").firstOrNull()?.textContent.orEmpty().trim(),
             )
         }
-        if (own.isNotEmpty() || depth >= MAX_PARENT_DEPTH) return own
+        if (own.isNotEmpty()) return PomLookup.Found(own)
 
-        val parent = children(root, "parent").firstOrNull() ?: return emptyList()
+        // No licence of its own: Maven inherits it from the parent POM, so follow the chain.
+        val parent = children(root, "parent").firstOrNull() ?: return PomLookup.Found(emptyList())
+        if (depth >= MAX_PARENT_DEPTH) {
+            return PomLookup.NotRetrieved("parent POM chain deeper than $MAX_PARENT_DEPTH levels at ${pomFile.name}")
+        }
         val coordinates = listOf("groupId", "artifactId", "version").map {
             children(parent, it).firstOrNull()?.textContent.orEmpty().trim()
         }
-        if (coordinates.any { it.isEmpty() }) return emptyList()
-        val parentPom = resolveParentPom(coordinates[0], coordinates[1], coordinates[2]) ?: return emptyList()
-        return licencesOf(parentPom, depth + 1)
+        if (coordinates.any { it.isEmpty() }) {
+            return PomLookup.NotRetrieved("parent element of ${pomFile.name} is missing groupId, artifactId or version")
+        }
+        val parentPom = resolveParentPom(coordinates[0], coordinates[1], coordinates[2])
+        return when (parentPom) {
+            is ParentPom.Found -> licencesOf(parentPom.file, depth + 1)
+            is ParentPom.Failed -> PomLookup.NotRetrieved(
+                "parent POM ${coordinates.joinToString(":")} of ${pomFile.name} could not be retrieved: ${parentPom.reason}",
+            )
+        }
     }
 
-    private fun resolveParentPom(group: String, name: String, version: String): File? =
-        runCatching {
-            val dependency = project.dependencies.create("$group:$name:$version@pom")
-            val detached = project.configurations.detachedConfiguration(dependency)
+    private sealed interface ParentPom {
+        class Found(val file: File) : ParentPom
+
+        class Failed(val reason: String) : ParentPom
+    }
+
+    private fun resolveParentPom(group: String, name: String, version: String): ParentPom =
+        try {
+            val dependency = dependencyHandler.create("$group:$name:$version@pom")
+            val detached = configurationContainer.detachedConfiguration(dependency)
             detached.isTransitive = false
-            detached.resolve().firstOrNull()
-        }.getOrNull()
+            val file = detached.resolve().firstOrNull()
+            if (file != null) ParentPom.Found(file) else ParentPom.Failed("resolution returned no file")
+        } catch (e: Exception) {
+            ParentPom.Failed("${e.javaClass.simpleName}: ${e.message}")
+        }
 
     private fun parse(file: File) =
         DocumentBuilderFactory.newInstance().apply {
@@ -341,6 +443,8 @@ abstract class DependencyPolicyTask : DefaultTask() {
 
     private companion object {
         const val MAX_PARENT_DEPTH = 5
+        const val POM_QUERY_ATTEMPTS = 3
+        const val POM_QUERY_PAUSE_MS = 3000L
 
         /** group (and its subgroups) to the reason it is refused. CLAUDE.md hard rule 12 and spec section 2. */
         val FORBIDDEN_GROUPS = listOf(

@@ -24,12 +24,13 @@ import org.robolectric.annotation.GraphicsMode
  * accident while editing something else. Nothing else in the build would notice, because the code
  * would still compile and every behavioural test would still pass.
  *
- * STATE AT S1, stated plainly: recording works (`gradlew :app:recordRoborazziDebug` wrote both
- * images and the tests passed). COMPARING is not yet hooked into `gradlew check`, so today a changed
- * token would overwrite nothing and fail nothing. Hooking the plugin's verify task into `check` and
- * proving it fails on a changed token is the remaining step and was not run in S1 (see the S1 report).
+ * These tests COMPARE, they do not only record: gradle.properties sets roborazzi.test.verify=true, so
+ * every `gradlew test` and `gradlew check` checks the render against the committed image and fails
+ * with "Roborazzi: ...png is changed" when they differ. Proven in S1 by changing the light surface
+ * token and watching the build fail (the compare image lands under app/build/outputs/roborazzi).
  *
- * Record or update references deliberately, and look at the images before committing them.
+ * To change a token on purpose, run `gradlew :app:recordRoborazziDebug`, look at the new images,
+ * and commit them with the token change. Never record to make a failing check pass without looking.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

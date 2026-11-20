@@ -13,7 +13,15 @@ redistribution**, so each one is recorded here with its licence **as declared in
 - `gradlew check` enforces both: `verifyDependencyPolicy` (in `core`, `cli` and `app`) resolves the
   real dependency graph, reads every component's POM licence, and fails the build on a violation.
   See `buildSrc/src/main/kotlin/DependencyPolicyTask.kt`. A component whose POM gives no usable
-  licence must be recorded by hand in `gradle/licence-overrides.properties`.
+  licence must be recorded by hand in `gradle/licence-overrides.properties`, and only after its
+  terms were actually read (the entry carries the URL and the date).
+- The gate tells three failures apart. **GPL/AGPL or a denylisted library**: a licence or policy
+  finding. **POM read, no licence declared** (or an unrecognised one): a question for a person. **POM
+  could not be retrieved**: reported as `NOT CHECKED`, never as "no licence", and not overridable.
+  A POM is fetched as its own artifact, so this needs the network even when the dependency graph
+  resolved from the Gradle cache; the gate asks three times before it fails. Proven to fail on an
+  AGPL-only dependency, a denylisted analytics dependency, and a forbidden one arriving transitively
+  through a library that is not itself denylisted (S1 report round 2).
 - "Commercial redistribution" is **yes** when the licence permits shipping the binary inside a
   commercial product with only notice obligations.
 
@@ -148,9 +156,11 @@ Read at <https://www.zetetic.net/sqlcipher/license/> and its linked
 | Google's Compose Preview Screenshot Testing | First-party, but experimental, a separate `screenshotTest` source set, and a second toolchain beside Robolectric. Revisit when it is stable. |
 
 **State at S1:** applied to `app`. Two screenshot tests (the empty themed surface, light and dark)
-record reference images to `app/src/test/snapshots/` and pass, with Robolectric native graphics on
-JDK 17 and SDK 34. Comparing against the references is not yet hooked into `gradlew check`, so a
-changed token does not yet fail the build; that last step was not run in S1.
+compare against reference images in `app/src/test/snapshots/` on every test run and every
+`gradlew check` (`roborazzi.test.verify=true` in `gradle.properties`), with Robolectric native
+graphics on JDK 17 and SDK 34. Proven to fail: changing the light surface token made the build fail
+with `Roborazzi: ...empty-surface-light.png is changed`. References are updated deliberately with
+`gradlew :app:recordRoborazziDebug`.
 
 ## Resolved transitive set
 
