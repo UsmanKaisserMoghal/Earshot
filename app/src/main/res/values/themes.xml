@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The window theme only decides what shows before the first Compose frame. Its background is
+      the same surface colour as EarshotTheme (ui/theme/Color.kt), so there is no flash of another
+      colour on a cold start. The platform Material theme is used on purpose: the XML Material
+      Components library would add weight to the APK for nothing Compose needs.
+    -->
+    <color name="earshot_surface">#FFFBF8FF</color>
+
+    <style name="Theme.Earshot" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/earshot_surface</item>
+    </style>
+</resources>

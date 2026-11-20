@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark counterpart of values/themes.xml; the colour mirrors the dark surface token. -->
+    <color name="earshot_surface">#FF131318</color>
+
+    <style name="Theme.Earshot" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/earshot_surface</item>
+    </style>
+</resources>
