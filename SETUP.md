@@ -1,5 +1,10 @@
 # Setup
 
+> **Amended 2026-11-20.** The module list, the dependency table and "What the first session
+> does" below are superseded by [`docs/10-spec.md`](docs/10-spec.md) (three modules, versions
+> proven by the first build, skeleton and delivery before anything else). The device
+> preparation steps stand, with two corrections made in place.
+
 Everything needed to go from this repo to an app running on the phone. Nothing here is built
 yet -- this is the checklist the first session follows.
 
@@ -37,9 +42,8 @@ earshot/
   widgets/             Glance
 ```
 
-**Package id: to be decided before the first commit of Kotlin.** It cannot be changed after
-publishing. It should be a reverse domain Usman controls; if no domain is registered yet, that is
-the moment to register one rather than pick something unowned.
+**Package id: `com.usmankaissermoghal.earshot`**, decided 2026-11-20. It cannot be changed after
+a build is installed.
 
 ## Dependencies, and why each
 
@@ -80,9 +84,11 @@ and have to be done by hand. All of them are why the Google Pay listener quietly
 
 **Permissions**
 
-1. Notification access: Settings -> Notifications -> Notification access -> enable Earshot.
-2. SMS is **hard-restricted** for sideloaded apps. The toggle is greyed out until:
-   App info -> three-dot menu -> **Allow restricted settings** -> Permissions -> SMS -> Allow.
+1. **Both notification access and SMS are restricted settings for a sideloaded app.** First:
+   App info -> three-dot menu -> **Allow restricted settings**. Until that is done both toggles
+   are greyed out.
+2. Then notification access: Settings -> Notifications -> Notification access -> enable Earshot;
+   and SMS: App info -> Permissions -> SMS -> Allow.
 3. Location, if enrichment is on: "Allow all the time" is a **separate** trip to settings on
    Android 11+ and cannot be requested in the same dialog as foreground location.
 
@@ -103,8 +109,10 @@ gradlew assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Sideloaded. Play Store publication is out of scope for now and is a real question later: Play
-forbids these SMS permissions unless the app is the default SMS handler.
+Sideloaded, and in practice a signed release APK saved to `dist/` in the project folder
+(`docs/11-build-protocol.md`). Play Store publication is out of scope for now. It is possible in
+principle: Play lists "SMS-based money management" as a permitted exception for `READ_SMS` and
+`RECEIVE_SMS`, granted case by case through the permissions declaration.
 
 ## Measuring the budget
 
@@ -138,8 +146,10 @@ on it.
 
 ## Before any of it
 
-Three decisions are still open and two of them are cheap now and expensive later:
+Two of the three decisions that were open here are closed, and one is deferred:
 
-- **Package id and domain.** Cannot be changed after publishing.
-- **Design direction** -- Expressive, Paper or Signal. The canvas exists to settle it.
-- **Trademark clearance on Earshot**, in classes 9 and 36. Store search is not clearance.
+- **Package id and domain.** `com.usmankaissermoghal.earshot`, decided 2026-11-20.
+- **Design direction.** Material 3 with a restrained theme and a Simple/Full depth setting
+  (ADR 0010), which supersedes the three drawn directions.
+- **Trademark clearance on Earshot**, in classes 9 and 36. Deferred to publication. Store search
+  is not clearance.

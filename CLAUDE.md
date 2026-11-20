@@ -27,10 +27,14 @@ consequences that bind work starting today:
 
 ## Read first
 
-1. `docs/00-vision.md` -- what this is and what it refuses to be.
-2. `docs/01-architecture.md` -- the shape.
-3. `docs/04-roadmap.md` -- what is next.
-4. `docs/adr/` -- decisions, numbered, immutable once accepted. Supersede, never edit.
+1. `docs/context.md` -- current state, the next action, open owner decisions.
+2. `docs/11-build-protocol.md` -- how the build is run: the conductor reviews, workers build.
+3. `docs/10-spec.md` -- what is built and how each piece is judged done.
+4. `docs/00-vision.md` -- what this is and what it refuses to be.
+5. `docs/01-architecture.md` -- the shape. Where it disagrees with ADRs 0004 to 0011 or the
+   spec, they win.
+6. `docs/04-roadmap.md` -- what is next.
+7. `docs/adr/` -- decisions, numbered, immutable once accepted. Supersede, never edit.
 
 ## Hard rules
 
@@ -94,3 +98,7 @@ Draw a screen before building it.
 - He verifies in the running app, and the app is the final acceptance surface. **Never treat a
   tool-reported success as done.**
 - Numbered items when confirming several things; he answers by number.
+- Ask in the message as plain text. He is often on his phone, where a question dialog cannot be
+  answered.
+- Builds are saved as an APK in `dist/`; he collects them himself. See
+  `docs/11-build-protocol.md`.

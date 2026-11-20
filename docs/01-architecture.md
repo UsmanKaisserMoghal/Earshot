@@ -1,5 +1,12 @@
 # Architecture
 
+> **Amended 2026-11-20.** Four things below are superseded and kept only for their reasoning:
+> the ten-module table (now three modules, ADR [0011](adr/0011-three-modules-to-start.md));
+> the retention paragraph (ADR [0005](adr/0005-observation-retention.md)); "biometric gate on
+> open" (a UI gate, ADR [0007](adr/0007-key-binding-and-the-lock.md)); and the expedited worker
+> as the parse path (parsing runs in-process, [`10-spec.md`](10-spec.md) section 7.4). The
+> three-layer core and the invariants stand.
+
 Android only, native Kotlin (ADR [0001](adr/0001-android-only.md)). Everything below follows from
 that and from one rule: **the device is the source of truth, and nothing needs a server.**
 

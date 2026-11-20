@@ -1,113 +1,92 @@
 # Roadmap
 
-Ordered so that something is usable early and nothing is built on an unproven assumption.
-Stages match [`02-scope.md`](02-scope.md).
+Rewritten 2026-11-20 after the plan review. The order below replaces the M0 to M6 order of
+2026-09-02; the reasons are in ADR [0004](adr/0004-prove-capture-before-the-spine.md). Work
+packages, acceptance and constants are in [`10-spec.md`](10-spec.md).
 
-**The rule that sets the order:** capture is the product, but a capture pipeline with nowhere to
-put records is untestable. So the spine comes first, thinly, and capture arrives on top of it.
+**The rule that sets the order:** build first whatever is least proven. Parsing is proven. A
+ledger is a solved problem. Whether capture stays alive on the phone has never been measured,
+so it is measured first.
 
 ---
 
-## M0 -- Design before code
+## Phase 0 -- Skeleton and the delivery path
 
-The only stage with no Kotlin, and the one most likely to be skipped and regretted.
+- [x] Decide the application id: `com.usmankaissermoghal.earshot`, 2026-11-20.
+- [ ] S1: three modules, a proven version catalog, `THIRD-PARTY.md`, architecture tests.
+- [ ] S2: a signed, empty APK saved to `dist/` and installed on the vivo.
 
-- [x] **Three visual directions** drawn as phone artboards, so the choice is looked at rather
-      than argued. See [`05-design-research.md`](05-design-research.md).
-- [ ] **Pick a direction**, then rebuild the canvas in it: tokens, component sheet, the five
-      destinations, the three critical screens, the capture flow, the trust map.
-- [x] **Decide the name. Earshot**, 2026-09-02.
-- [ ] **Decide the package id and register the matching domain.** It cannot be changed after
-      publishing.
-- [ ] Decide the remaining open questions in `02-scope.md`: cash, default taxonomy, and what
-      "account" means for a phone-number wallet. (Budgets are settled: both models, per budget.)
-- [ ] **Trademark clearance on the chosen name.** App-store and web search is not clearance;
-      see `06-naming.md`.
+**Done when** Usman reads a version number off the installed app.
 
-**Done when** the review card and the certainty states can be pointed at, not described.
+## Phase 1 -- Engine and capture spike, in parallel
 
-## M1 -- The spine
+Engine (JVM):
 
-- [ ] Project skeleton, modules per [`01-architecture.md`](01-architecture.md), minSdk 29.
-- [ ] Room over SQLCipher, Keystore key, biometric gate. Prove a reinstall loses the data.
-- [ ] Accounts, records, categories, labels, transfers. Manual entry only.
-- [ ] Import and **export**. Export ships in M1, not M4.
-- [ ] The design system as real components.
+- [ ] E1 to E4: primitives, rule engine, the five packs and the ported selftests, accounts and
+      discovery.
+- [ ] E5: the CLI, and the conformance diff against the Python reference over the real corpus.
+- [ ] E6: merge ladder, enrich matching, transfer linking, balance corroboration, re-parse.
 
-**Done when** it is a usable, private, manual expense tracker. Unexciting and load-bearing.
+Capture (device):
 
-## M2 -- Capture
+- [ ] C1: encrypted store, raw key, proofs.
+- [ ] C2: listener, SMS, sweeps, allowlist before storage.
+- [ ] C3: debug list, health screen, lock, archive export.
+- [ ] C4: seven days on the phone.
 
-The port of everything the predecessor proved. Bounded work with a known answer.
+**Done when** the conformance diff shows zero unexplained differences, and the seven-day run
+passes its gate: 98% of allowlisted SMS captured live, every listener outage reported, battery
+and memory inside the budget.
 
-- [ ] Rule pack engine and format, ported from Python. Five packs already exist and their
-      selftest cases are the acceptance criteria.
-- [ ] Notification listener and SMS receiver plus provider sweep. Allowlist before storage.
-- [ ] Observation -> event: the merge ladder.
-- [ ] Account resolution and the `own` flag; card discovery from correlation.
-- [ ] Review queue, evidence panel, create/enrich diff.
-- [ ] Gap detection from stated balances.
-- [ ] Per-rule auto-approve, earned.
+## Phase 2 -- Ledger, review and the Wallet feed
 
-**Done when** a week of live capture matches what the Python replay predicts for the same period,
-and the numbers hold: ~92% of bank messages handled, account resolution at 100%.
+- [ ] D1: the screens drawn at both depths and approved.
+- [ ] L1, L2: the ledger store and the pipeline on the device.
+- [ ] L3, L4: review, and the ledger interface with the Simple and Full depths.
+- [ ] L5: export and import, including the encrypted archive.
+- [ ] L6, L7: Wallet history import and the standing one-way feed.
+- [ ] L8: gap notices and earned auto-approve.
 
-## M3 -- A finance app
+**Done when** Usman has cleared the queue daily for two weeks, Wallet shows the same records,
+an archive restores on a clean install, and the Python toolkit's write path is off.
 
-- [ ] Budgets, scheduled and recurring, debts and loans, goals.
-- [ ] Multi-currency with the historical rate held on the record.
-- [ ] Reports: where it went, what changed, cash flow, net worth.
-- [ ] Attachments.
+## Phase 3 -- What he uses most
 
-**Done when** someone with no other finance app installed is properly served.
+- [ ] Debts and loans.
+- [ ] Planned payments: predicted, matched, closed.
+- [ ] Charts.
+- [ ] Pending-review widget.
+- [ ] Learned proposals from his own history.
+- [ ] Reconciliation import from the lab, and the retention job (ADR 0005).
 
-## M4 -- Effort reduction
+**Done when** he opens Earshot first and Wallet second.
 
-- [ ] Widgets: pending count first, then the sheet, quick add, forecast.
-- [ ] Learned proposals from the user's own history.
-- [ ] Offline OSM POI extract and the merchant gazetteer.
-- [ ] Forecasts, recurrence discovery, anomaly detection.
-- [ ] The teaching deck.
+## Parked
 
-**Done when** the review queue is measurably shorter week on week without accuracy falling.
-
-## M5 -- Meeting people where they are
-
-- [ ] Wallet by BudgetBakers bridge.
-- [ ] Importers for common apps' exports.
-- [ ] Statement import as the completeness proof.
-- [ ] Optional encrypted device-to-device sync.
-
-## M6 -- Intelligence, if it earns it
-
-- [ ] The benchmark harness, ported. It exists and has scored baselines.
-- [ ] Embedding retrieval over the encrypted store.
-- [ ] The critic: "would the user correct this?"
-- [ ] A small language model, downloaded not shipped, for language tasks only.
-
-**Nothing here ships without beating the deterministic baseline on real history.**
+Budgets and goals, multi-currency, the gazetteer and location, embeddings and any language
+model, device sync, the Play Store, other importers, the teaching deck. Each has a stated
+trigger in `10-spec.md` section 14. None is scheduled.
 
 ---
 
 ## Standing gates
 
-Applied at every milestone, not at the end.
+Applied at every phase, not at the end.
 
 1. **The budget is a number.** Under 0.5% battery per day, under 45 MB idle, under 15 MB
-   installed before models, cold start under 400 ms. Measured with `batterystats`, not estimated.
+   installed, cold start under 400 ms. Measured, recorded in `docs/measurements.md`.
 2. **No model decides a fact.**
-3. **Export works.** If export breaks, the milestone is not done.
-4. **The completeness proof runs.** Balance corroboration on-device; statement reconciliation on
-   demand.
+3. **Export works**, from Phase 1's archive onward. If export breaks, the phase is not done.
+4. **The completeness proof runs.** Liveness from the SMS provider in Phase 1; balance
+   corroboration from Phase 2; statement reconciliation by import in Phase 3.
 5. **Nothing destroys a user entry.** Enrich or conflict.
 6. **A new bank is a JSON file**, never a release.
+7. **Nothing real is committed.** Fixtures are synthetic.
 
-## What is deliberately deferred
+## Deliberately deferred
 
-- Play Store, signing, privacy policy, data-safety declarations. **Sideloaded until the app is
-  worth publishing.** Note early that Play forbids these SMS permissions unless the app is the
-  default SMS handler, so publication is a real question with a real answer, just not now.
-- Regulatory and compliance review.
-- Open-sourcing. Worth doing eventually; the licence and the secret-hygiene audit are the
-  prerequisites, and both are cheaper if the repo is clean from commit one.
+- Trademark clearance, licence choice and the CLA. They matter at publication and cost nothing
+  to delay; see `06-naming.md` and `LICENSING.md`.
+- Play Store publication. Possible in principle: Play lists SMS-based money management as a
+  permitted exception for the SMS permissions, reviewed case by case.
 - Any second platform.

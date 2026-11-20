@@ -28,8 +28,16 @@ What this makes easy, what it makes hard, and what we are giving up.
 | # | Title | Status |
 |---|---|---|
 | [0001](0001-android-only.md) | Android only, native Kotlin, no cross-platform layer | accepted |
-| [0002](0002-capture-is-the-product.md) | Capture is the product, and it stores observations rather than records | accepted |
-| [0003](0003-own-the-ledger-and-never-lock-in.md) | Own the ledger, keep other apps as peers, and make leaving easy | accepted |
+| [0002](0002-capture-is-the-product.md) | Capture is the product, and it stores observations rather than records | accepted; date clause amended by 0006 |
+| [0003](0003-own-the-ledger-and-never-lock-in.md) | Own the ledger, keep other apps as peers, and make leaving easy | accepted; bridge timing amended by 0009 |
+| [0004](0004-prove-capture-before-the-spine.md) | Prove live capture before building the spine | accepted |
+| [0005](0005-observation-retention.md) | Raw observations are kept until reconciled, plus 90 days | accepted |
+| [0006](0006-arrival-time-is-a-recorded-fact.md) | Arrival time is a recorded fact, and an undated event uses it visibly | accepted; amends the date clause of 0002 |
+| [0007](0007-key-binding-and-the-lock.md) | The database key is device-bound, and the biometric lock is a screen | accepted |
+| [0008](0008-one-engine-two-hosts.md) | One parsing engine, hosted twice | accepted |
+| [0009](0009-wallet-is-a-standing-feed.md) | Wallet is a standing one-way feed, built with the ledger | accepted |
+| [0010](0010-depth-is-a-setting.md) | Depth is a setting: a simple view and a full view | accepted |
+| [0011](0011-three-modules-to-start.md) | Three Gradle modules to start, split when it hurts | accepted |
 
 ## Carried forward from Wallet Sync
 

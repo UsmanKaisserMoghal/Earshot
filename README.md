@@ -10,7 +10,7 @@ aggregator, no server. Everything lives encrypted on the device.
 
 ## Status
 
-**Design stage. No code yet, deliberately.**
+**Specified, not started. No code yet, deliberately.** See [`docs/context.md`](docs/context.md).
 
 The hard part is already proven. A predecessor project parsed **8,316 real bank alerts** across
 five Pakistani institutions and recovered **80% of all ledger activity**, with 100% account
@@ -62,6 +62,9 @@ the first milestone.
 | [`docs/05-design-research.md`](docs/05-design-research.md) | What good looks like in 2026, and what to reuse rather than build |
 | [`docs/06-naming.md`](docs/06-naming.md) | How the name was chosen, and what it still needs |
 | [`docs/09-inheritance.md`](docs/09-inheritance.md) | What carries over from the predecessor, and what does not |
+| [`docs/10-spec.md`](docs/10-spec.md) | The build specification: contracts, constants, work packages, acceptance |
+| [`docs/11-build-protocol.md`](docs/11-build-protocol.md) | How the build is run, reviewed and delivered to the phone |
+| [`docs/context.md`](docs/context.md) | Current state and the next action |
 | [`docs/adr/`](docs/adr/) | Decisions, numbered and immutable once accepted |
 | [`docs/design/`](docs/design/) | The design canvas: components, screens, flows |
 

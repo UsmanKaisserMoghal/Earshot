@@ -1,5 +1,10 @@
 # Scope
 
+> **Amended 2026-11-20.** The stages below describe the whole territory and still hold as a map.
+> The build order is now [`04-roadmap.md`](04-roadmap.md): capture before the spine, the Wallet
+> feed with the ledger, then debts, planned payments and charts. Budgets, goals, multi-currency,
+> the gazetteer and sync are parked with stated triggers in [`10-spec.md`](10-spec.md).
+
 What the app does, staged by when it earns its place. **Person 1 is Usman**, so the order is what
 he needs first, not what demos best.
 
