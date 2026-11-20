@@ -1,0 +1,6 @@
+# A CRLF gradlew fails under a POSIX shell ("bad interpreter"), and Git on Windows would otherwise
+# convert it on checkout. Scoped to the files that break, not a repo-wide normalisation.
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.png binary
