@@ -4,8 +4,8 @@ Updated 2026-11-20. This is the handover file. Read it second, after `CLAUDE.md`
 
 ## Where things stand
 
-**WP-S1 and WP-S2 merged 2026-11-20. Build 0.1 (1) is in `dist/`, waiting for Usman to
-install it and read the version back. Nothing has run on the phone yet.**
+**WP-S1 and WP-S2 merged 2026-11-20. Build 0.1 (1) is installed on the vivo and read back
+(2026-12-15). S2 is closed.**
 
 - S2 gave release signing from four user-level Gradle properties (`earshot.release.*`, see
   `SETUP.md`) and a version line read from the installed package. 31 tests (core 12, cli 1,
@@ -145,3 +145,7 @@ The spec was silent on each; E1 took the strict reading, so a wrong choice shows
 - 2026-11-20 -- WP-S2 merged in one round. Keystore created. Build 0.1 (1) delivered to
   `dist/`; device check pending.
 - 2026-11-20 -- WP-E1 merged in one round, built from the spec without the reference.
+- 2026-12-15 -- Build 0.1 (1) installed on the vivo over USB (adb, at Usman's request; this
+  replaces "no pushing to the phone"). Launch 234 ms, no crash. The phone now runs Android 17
+  (SDK 37). Dev machine is now Linux: SDK `~/Android/Sdk`, JDK `~/.local/opt/jdk17`. The release
+  keystore is not on it yet. Usman read "Earshot 0.1 (1)" off the phone: **S2 closed**.
